@@ -32,6 +32,8 @@ src/layout.py         generates src/template.html: top bar, week sidebar, home c
 src/components.css    cards, steps, formula chips and diagram styles
 src/week1.json        Week 1 questions and the main formula registry
 src/notes.py          each week's Introduction and explanation, plus the home-page intro
+src/answers.py        reads the numbers out of each practice answer for the "Try it" answer boxes;
+                      add a question to NONE if its answer is words, not numbers
 src/formulas_extra.py formulas shared from Week 3 on (moments, distributed loads, supports)
 src/wN.py             one module per week: new formulas F, questions Q, and check()
 src/svg.py            small SVG drawing helpers (members, forces, supports, springs, pulleys, dimensions)

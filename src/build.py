@@ -90,6 +90,12 @@ for q in Q:
     assert len(why) == len(q["steps"]), f"explain W{q['w']} {q['src']}: {len(why)} explanations for {len(q['steps'])} steps"
     for s, t in zip(q["steps"], why):
         s += [None] * (4 - len(s)) + [t]
+# Answer boxes for practice questions: the numbers the reader's typed answers are checked against.
+import answers
+for q in Q:
+    if q["src"].startswith("Practice") and (q["w"], q["src"]) not in answers.NONE:
+        q["chk"] = answers.parts(q["ans"])
+print(f"  {sum(1 for q in Q if q.get('chk'))} practice questions have answer boxes")
 missing = [f"W{q['w']} {q['src']}" for q in Q if len(q["steps"][0]) < 5]
 if missing:
     print(f"  {len(missing)} questions without step explanations yet")

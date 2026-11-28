@@ -7,9 +7,9 @@
 <title>ENG1011 Study Notes</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#eef1ec;--card:#fbfcfa;--ink:#26302a;--dim:#5e6b62;--line:#d3dbd3;--accent:#4f7a62;--on:#fff;--soft:#dfeae2;--load:#a0602c;color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#141b17;--card:#1b241f;--ink:#e2eae4;--dim:#9aaba0;--line:#2e3b33;--accent:#86bd9c;--on:#102018;--soft:#233329;--load:#e0a672;color-scheme:dark}}
-:root[data-theme=dark]{--paper:#141b17;--card:#1b241f;--ink:#e2eae4;--dim:#9aaba0;--line:#2e3b33;--accent:#86bd9c;--on:#102018;--soft:#233329;--load:#e0a672;color-scheme:dark}
+:root{--paper:#eef1ec;--card:#fbfcfa;--ink:#26302a;--dim:#5e6b62;--line:#d3dbd3;--accent:#4f7a62;--on:#fff;--soft:#dfeae2;--load:#a0602c;--bad:#b0413e;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#141b17;--card:#1b241f;--ink:#e2eae4;--dim:#9aaba0;--line:#2e3b33;--accent:#86bd9c;--on:#102018;--soft:#233329;--load:#e0a672;--bad:#e8928c;color-scheme:dark}}
+:root[data-theme=dark]{--paper:#141b17;--card:#1b241f;--ink:#e2eae4;--dim:#9aaba0;--line:#2e3b33;--accent:#86bd9c;--on:#102018;--soft:#233329;--load:#e0a672;--bad:#e8928c;color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:80px}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 'IBM Plex Sans',system-ui,sans-serif}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 a{color:var(--accent)}
@@ -57,6 +57,7 @@ footer.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:12px;fo
 h2.sec{font-size:1.55rem;font-weight:600;margin:30px 0 12px;padding-top:4px}.body>h2.sec:first-child{margin-top:4px}.card ul,.card ol{margin:6px 0 8px;padding-left:22px}.card li{margin:3px 0}.cite.from{margin-top:10px}.label{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:14px 0 4px}
 .why p{margin:6px 0}.why ul{margin:4px 0 6px;padding-left:20px}
 #side .grp{margin:0}#side .grp>summary{font-weight:500;font-size:.93rem;padding:4px 6px;color:var(--ink)}#side .grp>ul{margin-left:4px}.n{font-size:.78rem;font-weight:400;color:var(--dim)}
+.try{margin:16px 0 6px;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--paper)}.try .label{margin-top:0}.try label{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}.try label span{min-width:7.5em;font:.9rem 'IBM Plex Mono',monospace}.try input{width:9em;max-width:100%;padding:5px 8px;border:1px solid var(--line);border-radius:4px;background:var(--card)}.try input.ok{border-color:var(--accent)}.try input.bad{border-color:var(--bad)}.try em{font-style:normal;color:var(--dim);font-size:.9rem}.try b{font-weight:600}.try b.ok{color:var(--accent)}.try b.bad{color:var(--bad)}.try .res{margin-left:10px}@media(max-width:520px){.try label{gap:2px 8px}.try label span{flex-basis:100%}}
 .qgrp{margin:28px 0 0}.qgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:6px}.qgrp>summary::-webkit-details-marker{display:none}.qgrp>summary h2.sec{margin:0}.qgrp>summary::after{content:'';margin-left:auto;width:9px;height:9px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.qgrp:not([open])>summary::after{transform:rotate(-45deg)}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'b t' 's s';height:auto;row-gap:8px;padding:10px 12px}.brand{grid-area:b}.tools{grid-area:t}.search{grid-area:s;max-width:none}html{scroll-padding-top:120px}.brand span{display:none}.brand b{font-size:1.1rem}
  .shell{grid-template-columns:minmax(0,1fr)}.menu{display:block}.theme{border:0;padding:0}
@@ -106,7 +107,8 @@ const weekQs=n=>QI.filter(([q])=>q.w===n);
 const ref=id=>`<a class="ref" href="#f-${id}" data-f="${id}" title="${esc(FM[id][3])}"><b>${id}</b> ${esc(FM[id][1])} · ${esc(FM[id][3])}</a>`;
 const step=(s,i)=>`<div class="step"><strong>Step ${i+1}: ${esc(s[0])}</strong>${s[4]?`<div class="why">${md(s[4])}</div>`:''}<div class="eq">${esc(s[1])}</div>${s[2].map(ref).join('')}${s[3]?`<div class="cite from">Source: ${esc(s[3])}</div>`:''}</div>`;
 const formulas=list=>list.map(f=>`<section class="card" id="f-${f[0]}"><span class="src">${f[0]}</span><h3>${esc(f[1])}</h3><div class="eq">${esc(f[2])}</div><div class="small">Reference: ${esc(f[3])} · Week ${f[4]}</div></section>`).join('');
-const card=(q,i)=>`<section class="card" id="q${i}"><span class="src">${esc(q.src)}</span><h3>${esc(q.title)}</h3>${q.text.split('\n').map(t=>`<p>${esc(t)}</p>`).join('')}${q.fig}<div class="steps"></div><button class="btn" data-step="${i}">Show step 1 of ${q.steps.length}</button><button class="btn alt" data-all="${i}">Show all</button><details><summary>Answer</summary><div class="eq">${esc(q.ans)}</div><p class="small">${esc(q.check)}</p></details></section>`;
+const tryit=(q,i)=>`<form class="try" data-try="${i}" novalidate><div class="label">Try it: enter your answer${q.chk.length>1?'s':''}</div>${q.chk.map((p,j)=>`<label><span>${esc(p[0])}</span><input inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="${esc(p[0])}${p[2]?' in '+esc(p[2]):''}"><em>${esc(p[2])}</em><b aria-live="polite"></b></label>`).join('')}<button class="btn">Check</button><span class="small res" aria-live="polite"></span></form>`;
+const card=(q,i)=>`<section class="card" id="q${i}"><span class="src">${esc(q.src)}</span><h3>${esc(q.title)}</h3>${q.text.split('\n').map(t=>`<p>${esc(t)}</p>`).join('')}${q.fig}${q.chk&&q.chk.length?tryit(q,i):''}<div class="steps"></div><button class="btn" data-step="${i}">Show step 1 of ${q.steps.length}</button><button class="btn alt" data-all="${i}">Show all</button><details><summary>Answer</summary><div class="eq">${esc(q.ans)}</div><p class="small">${esc(q.check)}</p></details></section>`;
 const foot=`<footer class="foot">Unofficial student notes. Not affiliated with or endorsed by Monash University.</footer>`;
 const page_=(title,inner)=>`<div class="hero"><h1>${esc(title)}</h1></div><div class="body">${inner}${foot}</div>`;
 function pager(n){const p=D.W[n-2],x=D.W[n];return `<nav class="pager" aria-label="Weeks">${p?`<a href="#w${p[0]}"><small>Previous</small>Week ${p[0]}: ${esc(p[1])}</a>`:'<span></span>'}${x?`<a class="next" href="#w${x[0]}"><small>Next</small>Week ${x[0]}: ${esc(x[1])}</a>`:`<a class="next" href="#formulas"><small>Next</small>Formula references</a>`}</nav>`}
@@ -153,7 +155,18 @@ new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',$('.top
 function show(p){location.hash=p;route()}
 function theme(t){const r=document.documentElement;t==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=t;$('#theme').value=t;try{localStorage.setItem('eng1011-theme',t)}catch(_){}}
 function more(i,all){const q=D.Q[i],c=$('#q'+i),box=c.querySelector('.steps'),b=c.querySelector('[data-step]');do{const n=box.children.length;if(n<q.steps.length)box.insertAdjacentHTML('beforeend',step(q.steps[n],n))}while(all&&box.children.length<q.steps.length);const n=box.children.length;b.disabled=n===q.steps.length;c.querySelector('[data-all]').hidden=b.disabled;b.textContent=b.disabled?'All steps shown':`Show step ${n+1} of ${q.steps.length}`}
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+// Answer checking for practice questions. num() reads what was typed: 3 439.2, 3,439.2, -10, −10, 2.4e3, 36.9×10^6.
+function num(s){s=s.replace(/[−–]/g,'-').replace(/[\s,]/g,'').replace(/×10\^?/,'e');return s&&isFinite(s)?+s:NaN}
+function close(typed,want){
+  // Within 1% (forgives 3-sig-fig rounding), or 0.01 when the answer is 0.
+  // The size is what's checked: many answers give the direction as a word, e.g. "250 N (left)".
+  const a=Math.abs(typed),b=Math.abs(want);
+  return b===0?a<=0.01:Math.abs(a-b)<=0.01*b;
+}
+document.addEventListener('submit',e=>{const f=e.target.closest('form.try');if(!f)return;e.preventDefault();const q=D.Q[+f.dataset.try];let ok=0,done=0;
+ f.querySelectorAll('input').forEach((el,j)=>{const x=num(el.value),m=el.parentNode.querySelector('b');el.className='';m.className='';m.textContent='';if(!el.value.trim())return;done++;if(isNaN(x)){m.textContent='not a number';m.className='bad';el.className='bad';return}const g=close(x,q.chk[j][1]);ok+=g;el.className=m.className=g?'ok':'bad';m.textContent=g?'✓':'✗'});
+ f.querySelector('.res').textContent=done?`${ok} of ${q.chk.length} correct`+(ok===q.chk.length?'. Nice.':''):'Type an answer first.'});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.closest('form.try'))return;const d=b.dataset;
  if(d.step!==undefined)more(+d.step);else if(d.all!==undefined)more(+d.all,true);
  else if(b.id==='menu'){const o=document.body.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
 // search
