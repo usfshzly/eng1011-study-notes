@@ -1,0 +1,21 @@
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;margin-bottom:14px}.card h3{margin:2px 0 8px;font-size:1.06rem}
+.src{font:500 .72rem 'IBM Plex Mono',monospace;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:1px 7px}
+.eq{font:.9rem 'IBM Plex Mono',ui-monospace,monospace;background:var(--soft);border-left:3px solid var(--accent);padding:8px 12px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.step{border-left:3px solid var(--accent);padding-left:12px;margin:12px 0}.step strong{font-size:.9rem}
+.ref{display:inline-block;background:none;border:1px solid var(--line);border-radius:3px;padding:2px 8px;margin:2px 6px 2px 0;font-size:.78rem;text-align:left}
+.ref b{color:var(--accent)}
+.btn{background:var(--accent);color:var(--on);border:0;border-radius:4px;padding:7px 14px;font-weight:600;margin:6px 6px 0 0}
+.btn.alt{background:none;border:1px solid var(--line);color:var(--ink);font-weight:500}
+details{margin-top:10px}summary{cursor:pointer;color:var(--accent);font-weight:500}
+figure{margin:10px 0;max-width:420px}svg{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.mem{stroke:var(--accent);stroke-width:3}.load{stroke:var(--load);stroke-width:2.8}.head{fill:var(--load)}.arc{fill:none;stroke:var(--ink);stroke-width:1.2}.aux{stroke:var(--dim);stroke-width:1.2;stroke-dasharray:5 4}.node{fill:var(--ink)}
+svg text{fill:var(--ink);font:500 13px 'IBM Plex Mono',monospace}figcaption,.small{font-size:.82rem;color:var(--dim)}
+.flash{outline:3px solid var(--accent)}
+svg text{paint-order:stroke;stroke:var(--paper);stroke-width:3px;stroke-linejoin:round}
+.sup{fill:none;stroke:var(--ink);stroke-width:1.5}.sup.thin{stroke-width:1}.hinge{fill:var(--paper);stroke:var(--ink);stroke-width:1.5}
+.spr{fill:none;stroke:var(--accent);stroke-width:2}.pul{fill:var(--card);stroke:var(--accent);stroke-width:2.5}
+.blk{fill:var(--soft);stroke:var(--ink);stroke-width:1.2}.dimc{stroke:var(--dim);stroke-width:1}.dimh{fill:var(--dim)}
+.fill{fill:var(--soft);stroke:none}.load[fill=none]{fill:none}polyline.load{fill:none}polyline.mem{fill:none}
+figure.wide{max-width:560px}figure svg+svg{margin-top:6px}.cite{font-size:.78rem;color:var(--dim);margin-top:2px}
+
+.ref{color:var(--ink);text-decoration:none}.ref:hover{border-color:var(--accent)}

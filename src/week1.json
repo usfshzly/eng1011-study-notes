@@ -1,0 +1,806 @@
+{
+ "F": [
+  [
+   "E1",
+   "Force equilibrium",
+   "ΣF = ma = 0   →   ΣFx = 0,  ΣFy = 0",
+   "ENG1011 formula sheet: Equilibrium equations",
+   1
+  ],
+  [
+   "E2",
+   "Moment equilibrium",
+   "ΣM = 0",
+   "ENG1011 formula sheet: Equilibrium equations",
+   3
+  ],
+  [
+   "T1",
+   "Cosine rule",
+   "c = √(a² + b² − 2ab cos C)",
+   "ENG1011 formula sheet: Trigonometry; slides 1.3",
+   1
+  ],
+  [
+   "T2",
+   "Sine rule",
+   "a / sin A = b / sin B = c / sin C",
+   "ENG1011 formula sheet: Trigonometry; slides 1.3",
+   1
+  ],
+  [
+   "R1",
+   "Rectangular components",
+   "Fx = F cos θ,   Fy = F sin θ   (θ from the x axis)",
+   "Slides 1.3: Resultant forces",
+   1
+  ],
+  [
+   "R2",
+   "Resultant magnitude",
+   "FR = √((ΣFx)² + (ΣFy)²)",
+   "Week 1 sheet: Key points 4b",
+   1
+  ],
+  [
+   "R3",
+   "Resultant direction",
+   "tan θ = |ΣFy| / |ΣFx|   (then pick the quadrant from the signs)",
+   "Slides 1.3: Resultant forces",
+   1
+  ],
+  [
+   "W1",
+   "Weight",
+   "W = mg,   g = 9.8 m/s²",
+   "Newton's second law; g as given in Week 1 Workshop Q1",
+   1
+  ],
+  [
+   "D1",
+   "Dimensional homogeneity",
+   "Every added term and both sides have the same dimensions",
+   "Week 1 sheet: Key points 2; slides 1.2",
+   1
+  ],
+  [
+   "D2",
+   "Pure-number rule",
+   "The argument of sin, cos or e^( ) is dimensionless",
+   "Slides 1.2: SI units and dimensions (standard rule)",
+   1
+  ],
+  [
+   "G1",
+   "Universal gravitation",
+   "F = G m₁m₂ / r²",
+   "Week 1 Practice Q4 (given in the question)",
+   1
+  ],
+  [
+   "S1",
+   "Spring force",
+   "F = kx",
+   "ENG1011 formula sheet: Springs and pulleys",
+   2
+  ],
+  [
+   "S2",
+   "Springs in series",
+   "1/k_eq = 1/k₁ + 1/k₂ + … + 1/kₙ",
+   "ENG1011 formula sheet: Springs and pulleys",
+   2
+  ],
+  [
+   "S3",
+   "Springs in parallel",
+   "k_eq = k₁ + k₂ + … + kₙ",
+   "ENG1011 formula sheet: Springs and pulleys",
+   2
+  ],
+  [
+   "P1",
+   "Mechanical advantage",
+   "MA = F_out / F_in = d_in / d_out",
+   "ENG1011 formula sheet: Springs and pulleys",
+   2
+  ],
+  [
+   "M1",
+   "Normal stress",
+   "σₙ = F / A₀",
+   "ENG1011 formula sheet: Mechanical properties",
+   5
+  ],
+  [
+   "M2",
+   "Normal strain",
+   "εₙ = (l_f − l₀) / l₀",
+   "ENG1011 formula sheet: Mechanical properties",
+   5
+  ],
+  [
+   "M3",
+   "Young's modulus",
+   "E = σ / ε",
+   "ENG1011 formula sheet: Mechanical properties",
+   5
+  ],
+  [
+   "H1",
+   "Thermal strain",
+   "ε = α ΔT",
+   "ENG1011 formula sheet: Materials processing",
+   6
+  ],
+  [
+   "H2",
+   "Percentage cold work",
+   "%CW = (A₀ − A_f) / A₀   (× 100 for a percentage)",
+   "ENG1011 formula sheet: Materials processing",
+   6
+  ],
+  [
+   "B1",
+   "Euler buckling load",
+   "Pe = π²EI / Le²,   Le = kL   (k: pin-pin 1, fixed-fixed 0.5, fixed-pinned 0.7, fixed-free 2)",
+   "ENG1011 formula sheet: Axial buckling",
+   7
+  ],
+  [
+   "I1",
+   "Centroid",
+   "y_c = Σ Aᵢyᵢ / A_total",
+   "ENG1011 formula sheet: Centroid and second moment of area",
+   7
+  ],
+  [
+   "I2",
+   "I of a rectangle and a circle",
+   "I_rect = bd³/12,   I_circle = πr⁴/4",
+   "ENG1011 formula sheet: Centroid and second moment of area",
+   7
+  ],
+  [
+   "I3",
+   "Parallel axis theorem",
+   "I = Σ Iᵢ + Σ (shiftᵢ)² Aᵢ",
+   "ENG1011 formula sheet: Centroid and second moment of area",
+   7
+  ],
+  [
+   "V1",
+   "Shear, moment and load",
+   "V = dM/dx,   w(x) = dV/dx,   V = ∫w(x) dx",
+   "ENG1011 formula sheet: Beam shear and bending",
+   8
+  ],
+  [
+   "V2",
+   "Bending stress",
+   "σ = My / I = M / Z",
+   "ENG1011 formula sheet: Beam bending stress",
+   9
+  ],
+  [
+   "Y1",
+   "Deflection, simply supported, full UDL",
+   "y_max = −5wL⁴ / (384EI)",
+   "ENG1011 formula sheet: Beam deflection",
+   9
+  ],
+  [
+   "Y2",
+   "Deflection, central point load",
+   "y_mid = −PL³ / (48EI)",
+   "ENG1011 formula sheet: Beam deflection",
+   9
+  ],
+  [
+   "Y3",
+   "Deflection, UDL on one half",
+   "y_mid = −5wL⁴ / (768EI)",
+   "ENG1011 formula sheet: Beam deflection",
+   9
+  ],
+  [
+   "Y4",
+   "Deflection, UDL on first third",
+   "y_mid = −wL⁴ / (311EI)",
+   "ENG1011 formula sheet: Beam deflection",
+   9
+  ],
+  [
+   "Y5",
+   "Cantilever, full UDL",
+   "y_max = −wL⁴ / (8EI)",
+   "ENG1011 formula sheet: Beam deflection",
+   9
+  ],
+  [
+   "Y6",
+   "Cantilever, end moment",
+   "y_max = −ML² / (2EI)",
+   "ENG1011 formula sheet: Beam deflection",
+   9
+  ],
+  [
+   "Y7",
+   "Cantilever, end point load",
+   "y_max = −PL³ / (3EI)",
+   "ENG1011 formula sheet: Beam deflection",
+   9
+  ],
+  [
+   "Y8",
+   "Point load anywhere (0 ≤ x ≤ a)",
+   "v = −Pbx (L² − b² − x²) / (6EIL)",
+   "ENG1011 formula sheet: Beam deflection",
+   9
+  ]
+ ],
+ "Q": [
+  {
+   "src": "Workshop Q1",
+   "title": "Block held by two cables",
+   "text": "A 60 kg block hangs from point A on cables AB and AC. B and C are on the ceiling, 1.2 m above A. Horizontally, B is 0.8 m left of A and C is 2 m right of A. With g = 9.8 m/s², draw the free-body diagram of A and find the tension in AC.",
+   "steps": [
+    [
+     "Free-body diagram of A",
+     "Three forces: T_AB up-left, T_AC up-right, weight W down.",
+     []
+    ],
+    [
+     "Weight",
+     "W = 60 × 9.8 = 588 N",
+     [
+      "W1"
+     ]
+    ],
+    [
+     "Cable directions",
+     "AB length = √(0.8² + 1.2²) = 1.4422 m  →  (−0.5547, 0.8321)\nAC length = √(2² + 1.2²) = 2.3324 m  →  (0.8575, 0.5145)",
+     [
+      "R1"
+     ]
+    ],
+    [
+     "Horizontal equilibrium",
+     "−0.5547 T_AB + 0.8575 T_AC = 0\nT_AB = 1.5459 T_AC",
+     [
+      "E1"
+     ]
+    ],
+    [
+     "Vertical equilibrium",
+     "0.8321 T_AB + 0.5145 T_AC − 588 = 0\n(0.8321 × 1.5459 + 0.5145) T_AC = 588",
+     [
+      "E1"
+     ]
+    ],
+    [
+     "Solve",
+     "T_AC = 326.5 N      T_AB = 504.8 N",
+     []
+    ]
+   ],
+   "ans": "T_AC = 326.5 N",
+   "check": "Matches the workshop working (326.53 N). The steeper cable AB carries more of the load, as expected.",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Cables to A. B is 0.8 m left, C is 2 m right, both 1.2 m up.\"><line class=\"aux\" x1=\"40.0\" y1=\"51.4\" x2=\"300.0\" y2=\"51.4\"/><line class=\"mem\" x1=\"126.7\" y1=\"138.1\" x2=\"68.9\" y2=\"51.4\"/><line class=\"mem\" x1=\"126.7\" y1=\"138.1\" x2=\"271.1\" y2=\"51.4\"/><line class=\"load\" x1=\"126.7\" y1=\"138.1\" x2=\"126.7\" y2=\"188.6\"/><polygon class=\"head\" points=\"126.7,188.6 122.4,178.5 131.0,178.5\"/><circle class=\"node\" cx=\"126.7\" cy=\"138.1\" r=\"4\"/><text x=\"68.9\" y=\"43.4\" text-anchor=\"middle\">B</text><text x=\"271.1\" y=\"43.4\" text-anchor=\"middle\">C</text><text x=\"140.7\" y=\"146.1\" text-anchor=\"middle\">A</text><text x=\"156.7\" y=\"188.6\" text-anchor=\"middle\">588 N</text><text x=\"83.8\" y=\"98.7\" text-anchor=\"middle\">AB</text><text x=\"212.9\" y=\"102.7\" text-anchor=\"middle\">AC</text></svg><figcaption>Cables to A. B is 0.8 m left, C is 2 m right, both 1.2 m up.</figcaption></figure>",
+   "w": 1
+  },
+  {
+   "src": "Workshop Q2",
+   "title": "Washing line tension",
+   "text": "A garment of mass m hangs at the middle of a washing line. Each half of the line makes angle θ with the horizontal. Write the tension as a function of θ, evaluate it at 90°, 45° and 0°, and state your assumptions.",
+   "steps": [
+    [
+     "Assumptions",
+     "Equilibrium; the garment is a particle at one point; the line and pegs are weightless; the tension is uniform.",
+     []
+    ],
+    [
+     "Free-body diagram",
+     "Two tensions T at angle θ above the horizontal, and mg downward. The horizontal parts cancel by symmetry.",
+     []
+    ],
+    [
+     "Vertical equilibrium",
+     "2T sin θ − mg = 0\nT = mg / (2 sin θ)",
+     [
+      "E1",
+      "R1",
+      "W1"
+     ]
+    ],
+    [
+     "Evaluate",
+     "θ = 90°:  T = mg/2\nθ = 45°:  T = mg/√2 ≈ 0.707 mg\nθ → 0°:   T → ∞",
+     []
+    ]
+   ],
+   "ans": "T = mg / (2 sin θ); mg/2, mg/√2, and unbounded as θ → 0",
+   "check": "A loaded line can never be perfectly horizontal: that would need infinite tension, whatever the mass.",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Symmetric free-body diagram.\"><line class=\"aux\" x1=\"40.0\" y1=\"130.2\" x2=\"300.0\" y2=\"130.2\"/><line class=\"mem\" x1=\"170.0\" y1=\"130.2\" x2=\"261.9\" y2=\"38.3\"/><line class=\"mem\" x1=\"170.0\" y1=\"130.2\" x2=\"78.1\" y2=\"38.3\"/><line class=\"load\" x1=\"170.0\" y1=\"130.2\" x2=\"170.0\" y2=\"201.7\"/><polygon class=\"head\" points=\"170.0,201.7 165.7,191.6 174.3,191.6\"/><circle class=\"node\" cx=\"170.0\" cy=\"130.2\" r=\"4\"/><text x=\"271.9\" y=\"38.3\" text-anchor=\"middle\">T</text><text x=\"68.1\" y=\"38.3\" text-anchor=\"middle\">T</text><text x=\"192.0\" y=\"201.7\" text-anchor=\"middle\">mg</text><text x=\"218.2\" y=\"117.2\" text-anchor=\"middle\">θ</text><text x=\"121.8\" y=\"117.2\" text-anchor=\"middle\">θ</text></svg><figcaption>Symmetric free-body diagram.</figcaption></figure>",
+   "w": 1
+  },
+  {
+   "src": "Workshop Q3",
+   "title": "Hoisting a pipe with two cables",
+   "text": "Two 6 m cables run from one hook to a pipe weighing 6 kN, which is lifted at constant velocity. Each cable can carry at most 4 kN. Find the greatest allowed distance between the two attachment points on the pipe.",
+   "steps": [
+    [
+     "Objective and constraints",
+     "Largest spacing d with T ≤ 4 kN. Constant velocity means ΣF = 0.",
+     [
+      "E1"
+     ]
+    ],
+    [
+     "Assumptions",
+     "Symmetric arrangement, weightless cables, centre of mass under the hook.",
+     []
+    ],
+    [
+     "Vertical equilibrium at the limit",
+     "2 (4) sin θ − 6 = 0\nsin θ = 0.75  →  θ = 48.59°  (θ from the horizontal)",
+     [
+      "E1",
+      "R1"
+     ]
+    ],
+    [
+     "Geometry",
+     "Half-spacing = 6 cos θ = 3.969 m\nd = 12 cos θ = 3√7 = 7.94 m",
+     [
+      "R1"
+     ]
+    ],
+    [
+     "Judgement",
+     "A wider spacing makes θ smaller and the tension larger, so 7.94 m is a maximum.",
+     []
+    ]
+   ],
+   "ans": "d_max = 7.94 m",
+   "check": "Matches the workshop working.",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Pipe, hook and two 6 m cables. d is the spacing between the ends.\"><line class=\"aux\" x1=\"75.3\" y1=\"172.1\" x2=\"264.7\" y2=\"172.1\"/><line class=\"mem\" x1=\"76.0\" y1=\"172.1\" x2=\"170.0\" y2=\"65.5\"/><line class=\"mem\" x1=\"264.0\" y1=\"172.1\" x2=\"170.0\" y2=\"65.5\"/><line class=\"load\" x1=\"170.0\" y1=\"65.5\" x2=\"170.0\" y2=\"30.0\"/><polygon class=\"head\" points=\"170.0,30.0 174.3,40.1 165.7,40.1\"/><line class=\"load\" x1=\"170.0\" y1=\"172.1\" x2=\"170.0\" y2=\"210.0\"/><polygon class=\"head\" points=\"170.0,210.0 165.7,199.9 174.3,199.9\"/><circle class=\"node\" cx=\"170.0\" cy=\"65.5\" r=\"4\"/><text x=\"218.0\" y=\"36.0\" text-anchor=\"middle\">6 kN lift</text><text x=\"196.0\" y=\"210.0\" text-anchor=\"middle\">6 kN</text><text x=\"106.6\" y=\"117.6\" text-anchor=\"middle\">6 m</text><text x=\"233.4\" y=\"117.6\" text-anchor=\"middle\">6 m</text><text x=\"107.3\" y=\"166.1\" text-anchor=\"middle\">θ</text><text x=\"219.7\" y=\"190.1\" text-anchor=\"middle\">d</text></svg><figcaption>Pipe, hook and two 6 m cables. d is the spacing between the ends.</figcaption></figure>",
+   "w": 1
+  },
+  {
+   "src": "Practice Q1",
+   "title": "Dimensions of A and B in an acceleration law",
+   "text": "Given a = A x³ t + B v t², with v = dx/dt and a = d²x/dt², find the dimensions of v, a, A and B.",
+   "steps": [
+    [
+     "Dimensions of v and a",
+     "[v] = L T⁻¹      [a] = L T⁻²",
+     [
+      "D1"
+     ]
+    ],
+    [
+     "First term",
+     "[A] L³ T = L T⁻²   →   [A] = L⁻² T⁻³",
+     [
+      "D1"
+     ]
+    ],
+    [
+     "Second term",
+     "[B] (L T⁻¹) T² = L T⁻²   →   [B] = T⁻³",
+     [
+      "D1"
+     ]
+    ]
+   ],
+   "ans": "[A] = 1/(L² T³),   [B] = 1/T³",
+   "check": "Matches the sheet.",
+   "fig": "",
+   "w": 1
+  },
+  {
+   "src": "Practice Q2",
+   "title": "Dimensions inside an exponential",
+   "text": "Given x = A v t e^(−Bt), find the dimensions of A and B.",
+   "steps": [
+    [
+     "Exponent",
+     "Bt is a pure number  →  [B] = T⁻¹",
+     [
+      "D2"
+     ]
+    ],
+    [
+     "Both sides",
+     "L = [A] (L T⁻¹) T = [A] L   →   [A] = 1",
+     [
+      "D1"
+     ]
+    ]
+   ],
+   "ans": "[B] = 1/T,   [A] = 1 (dimensionless)",
+   "check": "Matches the sheet.",
+   "fig": "",
+   "w": 1
+  },
+  {
+   "src": "Practice Q3",
+   "title": "Dimensions with a sine term",
+   "text": "Given F = A k x² sin(Bx/k), where the spring stiffness k is in N/m, find the dimensions of A and B.",
+   "steps": [
+    [
+     "Dimensions of F and k",
+     "[F] = M L T⁻²      [k] = [F]/L = M T⁻²",
+     [
+      "D1",
+      "S1"
+     ]
+    ],
+    [
+     "Argument of sine",
+     "[B] L / (M T⁻²) = 1   →   [B] = M L⁻¹ T⁻²",
+     [
+      "D2"
+     ]
+    ],
+    [
+     "Outside the sine",
+     "M L T⁻² = [A] (M T⁻²) L²   →   [A] = L⁻¹",
+     [
+      "D1"
+     ]
+    ]
+   ],
+   "ans": "[A] = 1/L,   [B] = M/(L T²)",
+   "check": "Matches the sheet.",
+   "fig": "",
+   "w": 1
+  },
+  {
+   "src": "Practice Q4",
+   "title": "Gravitation between two spheres",
+   "text": "Show with SI units that F = G m₁m₂/r² is homogeneous, where G = 6.674 × 10⁻¹¹ m³ kg⁻¹ s⁻². Then find the force, in μN to 4 decimal places, between two touching 200 kg spheres of radius 300 mm.",
+   "steps": [
+    [
+     "Units of the right side",
+     "(m³ kg⁻¹ s⁻²)(kg²)/m² = kg m s⁻² = N",
+     [
+      "D1",
+      "G1"
+     ]
+    ],
+    [
+     "Centre distance",
+     "r = 0.3 + 0.3 = 0.6 m",
+     []
+    ],
+    [
+     "Substitute",
+     "F = 6.674×10⁻¹¹ × 200 × 200 / 0.6²\n  = 7.4156×10⁻⁶ N",
+     [
+      "G1"
+     ]
+    ]
+   ],
+   "ans": "F = 7.4156 μN",
+   "check": "Matches the sheet.",
+   "fig": "",
+   "w": 1
+  },
+  {
+   "src": "Practice Q5",
+   "title": "Resultant of two cable forces",
+   "text": "Two forces act downward from an eye bolt: 6 kN at 60° below the negative x axis (down-left) and 2 kN at 45° below the positive x axis (down-right). Find the resultant and its direction clockwise from +x.",
+   "steps": [
+    [
+     "x components",
+     "ΣFx = −6 cos 60° + 2 cos 45° = −1.586 kN",
+     [
+      "R1"
+     ]
+    ],
+    [
+     "y components",
+     "ΣFy = −6 sin 60° − 2 sin 45° = −6.610 kN",
+     [
+      "R1"
+     ]
+    ],
+    [
+     "Magnitude",
+     "FR = √(1.586² + 6.610²) = 6.798 kN",
+     [
+      "R2"
+     ]
+    ],
+    [
+     "Direction",
+     "Reference angle = tan⁻¹(6.610/1.586) = 76.51°\nThird quadrant: clockwise from +x = 180° − 76.51° = 103.49°",
+     [
+      "R3"
+     ]
+    ]
+   ],
+   "ans": "FR = 6.80 kN at 103.49° clockwise from +x",
+   "check": "Matches the sheet.",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Forces on the eye bolt.\"><line class=\"aux\" x1=\"40.0\" y1=\"63.7\" x2=\"300.0\" y2=\"63.7\"/><text x=\"310.0\" y=\"67.7\" text-anchor=\"middle\">x</text><line class=\"load\" x1=\"170.0\" y1=\"63.7\" x2=\"105.0\" y2=\"176.3\"/><polygon class=\"head\" points=\"105.0,176.3 106.4,165.4 113.8,169.7\"/><line class=\"load\" x1=\"170.0\" y1=\"63.7\" x2=\"219.0\" y2=\"112.7\"/><polygon class=\"head\" points=\"219.0,112.7 208.8,108.6 214.9,102.5\"/><circle class=\"node\" cx=\"170.0\" cy=\"63.7\" r=\"4\"/><text x=\"85.0\" y=\"184.3\" text-anchor=\"middle\">6 kN</text><text x=\"241.0\" y=\"120.7\" text-anchor=\"middle\">2 kN</text><text x=\"126.5\" y=\"89.4\" text-anchor=\"middle\">60°</text><text x=\"220.2\" y=\"83.9\" text-anchor=\"middle\">45°</text></svg><figcaption>Forces on the eye bolt.</figcaption></figure>",
+   "w": 1
+  },
+  {
+   "src": "Practice Q6",
+   "title": "Resultant at a support ring",
+   "text": "A ring carries 800 N straight up and 600 N at 30° below the positive x axis. Find the resultant and its direction counter-clockwise from +x.",
+   "steps": [
+    [
+     "Components",
+     "ΣFx = 600 cos 30° = 519.6 N\nΣFy = 800 − 600 sin 30° = 500 N",
+     [
+      "R1"
+     ]
+    ],
+    [
+     "Magnitude",
+     "FR = √(519.6² + 500²) = 721.1 N",
+     [
+      "R2"
+     ]
+    ],
+    [
+     "Direction",
+     "θ = tan⁻¹(500/519.6) = 43.90°",
+     [
+      "R3"
+     ]
+    ]
+   ],
+   "ans": "FR = 721.1 N at 43.90°",
+   "check": "Matches the sheet.",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Forces on the ring.\"><line class=\"aux\" x1=\"40.0\" y1=\"154.7\" x2=\"300.0\" y2=\"154.7\"/><text x=\"310.0\" y=\"158.7\" text-anchor=\"middle\">x</text><line class=\"load\" x1=\"170.0\" y1=\"154.7\" x2=\"170.0\" y2=\"37.7\"/><polygon class=\"head\" points=\"170.0,37.7 174.3,47.8 165.7,47.8\"/><line class=\"load\" x1=\"170.0\" y1=\"154.7\" x2=\"252.6\" y2=\"202.3\"/><polygon class=\"head\" points=\"252.6,202.3 241.7,201.0 246.0,193.5\"/><circle class=\"node\" cx=\"170.0\" cy=\"154.7\" r=\"4\"/><text x=\"200.0\" y=\"43.7\" text-anchor=\"middle\">800 N</text><text x=\"262.6\" y=\"218.3\" text-anchor=\"middle\">600 N</text><text x=\"232.7\" y=\"172.3\" text-anchor=\"middle\">30°</text></svg><figcaption>Forces on the ring.</figcaption></figure>",
+   "w": 1
+  },
+  {
+   "src": "Practice Q7",
+   "title": "Unknown force for a vertical resultant",
+   "text": "A 700 N force acts at 15° below the negative x axis. An unknown force F acts at θ above the positive x axis. Find F and θ so that the resultant is 500 N along +y.",
+   "steps": [
+    [
+     "x equation (resultant has none)",
+     "F cos θ − 700 cos 15° = 0\nF cos θ = 676.15",
+     [
+      "R1"
+     ]
+    ],
+    [
+     "y equation",
+     "F sin θ − 700 sin 15° = 500\nF sin θ = 681.17",
+     [
+      "R1"
+     ]
+    ],
+    [
+     "Solve",
+     "F = √(676.15² + 681.17²) = 959.8 N\nθ = tan⁻¹(681.17/676.15) = 45.21°",
+     [
+      "R2",
+      "R3"
+     ]
+    ]
+   ],
+   "ans": "F = 959.8 N,  θ = 45.21°",
+   "check": "Numbers match the sheet, which labels the magnitude FR although it is the unknown force F.",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Known 700 N force and unknown F.\"><line class=\"aux\" x1=\"40.0\" y1=\"149.6\" x2=\"300.0\" y2=\"149.6\"/><text x=\"310.0\" y=\"153.6\" text-anchor=\"middle\">x</text><line class=\"load\" x1=\"170.0\" y1=\"149.6\" x2=\"255.5\" y2=\"63.5\"/><polygon class=\"head\" points=\"255.5,63.5 251.4,73.7 245.3,67.7\"/><line class=\"load\" x1=\"170.0\" y1=\"149.6\" x2=\"69.5\" y2=\"176.5\"/><polygon class=\"head\" points=\"69.5,176.5 78.2,169.7 80.4,178.0\"/><circle class=\"node\" cx=\"170.0\" cy=\"149.6\" r=\"4\"/><text x=\"267.5\" y=\"63.5\" text-anchor=\"middle\">F</text><text x=\"69.5\" y=\"194.5\" text-anchor=\"middle\">700 N</text><text x=\"214.2\" y=\"139.0\" text-anchor=\"middle\">θ</text><polyline class=\"arc\" points=\"105.0,149.6 105.0,150.7 105.0,151.7 105.1,152.8 105.1,153.8 105.2,154.9 105.3,156.0 105.4,157.0 105.6,158.1 105.7,159.1 105.9,160.2 106.1,161.2 106.2,162.3 106.5,163.3 106.7,164.3 106.9,165.4 107.2,166.4\"/><text x=\"47.7\" y=\"166.1\" text-anchor=\"middle\">15°</text></svg><figcaption>Known 700 N force and unknown F.</figcaption></figure>",
+   "w": 1
+  },
+  {
+   "src": "Practice Q8",
+   "title": "Angle for a required resultant",
+   "text": "A 1400 N force acts straight up. An 800 N force acts at angle θ from the vertical. Find θ so the resultant is 2000 N.",
+   "steps": [
+    [
+     "Force triangle",
+     "The angle between the two forces is θ, so the interior angle opposite FR is 180° − θ.",
+     []
+    ],
+    [
+     "Cosine rule",
+     "2000² = 1400² + 800² − 2(1400)(800) cos(180° − θ)\n2000² = 1400² + 800² + 2(1400)(800) cos θ",
+     [
+      "T1"
+     ]
+    ],
+    [
+     "Solve",
+     "cos θ = (4 000 000 − 2 600 000) / 2 240 000 = 0.625\nθ = 51.32°",
+     []
+    ]
+   ],
+   "ans": "θ = 51.32°",
+   "check": "Matches the sheet.",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Two forces on the support.\"><line class=\"aux\" x1=\"60.7\" y1=\"210.0\" x2=\"279.3\" y2=\"210.0\"/><line class=\"load\" x1=\"125.0\" y1=\"210.0\" x2=\"125.0\" y2=\"30.0\"/><polygon class=\"head\" points=\"125.0,30.0 129.3,40.1 120.7,40.1\"/><line class=\"load\" x1=\"125.0\" y1=\"210.0\" x2=\"215.3\" y2=\"137.7\"/><polygon class=\"head\" points=\"215.3,137.7 210.1,147.4 204.7,140.7\"/><circle class=\"node\" cx=\"125.0\" cy=\"210.0\" r=\"4\"/><text x=\"93.0\" y=\"36.0\" text-anchor=\"middle\">1400 N</text><text x=\"243.3\" y=\"137.7\" text-anchor=\"middle\">800 N</text><text x=\"156.4\" y=\"158.0\" text-anchor=\"middle\">θ</text></svg><figcaption>Two forces on the support.</figcaption></figure>",
+   "w": 1
+  },
+  {
+   "src": "Practice Q9",
+   "title": "General resultant of two forces",
+   "text": "F₂ lies along the x axis and F₁ is at angle φ above it. Express the resultant magnitude FR and its angle θ in terms of F₁, F₂ and φ.",
+   "steps": [
+    [
+     "Components",
+     "ΣFx = F₂ + F₁ cos φ\nΣFy = F₁ sin φ",
+     [
+      "R1"
+     ]
+    ],
+    [
+     "Magnitude",
+     "FR² = (F₂ + F₁ cos φ)² + (F₁ sin φ)²\nFR = √(F₁² + F₂² + 2F₁F₂ cos φ)",
+     [
+      "R2"
+     ]
+    ],
+    [
+     "Direction",
+     "θ = tan⁻¹( F₁ sin φ / (F₁ cos φ + F₂) )",
+     [
+      "R3"
+     ]
+    ]
+   ],
+   "ans": "FR = √(F₁² + F₂² + 2F₁F₂ cos φ),   θ = tan⁻¹(F₁ sin φ / (F₁ cos φ + F₂))",
+   "check": "Matches the sheet.",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Parallelogram of forces.\"><line class=\"load\" x1=\"40.0\" y1=\"176.1\" x2=\"217.3\" y2=\"176.1\"/><polygon class=\"head\" points=\"217.3,176.1 207.2,180.4 207.2,171.8\"/><line class=\"load\" x1=\"40.0\" y1=\"176.1\" x2=\"122.7\" y2=\"63.9\"/><polygon class=\"head\" points=\"122.7,63.9 120.1,74.6 113.2,69.5\"/><line class=\"aux\" x1=\"217.3\" y1=\"176.1\" x2=\"300.0\" y2=\"63.9\"/><line class=\"aux\" x1=\"122.7\" y1=\"63.9\" x2=\"300.0\" y2=\"63.9\"/><line class=\"load\" x1=\"40.0\" y1=\"176.1\" x2=\"300.0\" y2=\"63.9\"/><polygon class=\"head\" points=\"300.0,63.9 292.4,71.8 289.0,64.0\"/><text x=\"146.4\" y=\"194.1\" text-anchor=\"middle\">F₂</text><text x=\"108.7\" y=\"63.9\" text-anchor=\"middle\">F₁</text><text x=\"318.0\" y=\"63.9\" text-anchor=\"middle\">FR</text><polyline class=\"arc\" points=\"72.5,176.1 72.4,174.2 72.3,172.3 72.0,170.5 71.6,168.6 71.1,166.8 70.5,165.0 69.8,163.2 69.0,161.5 68.1,159.8 67.1,158.2 66.0,156.6 64.8,155.2 63.6,153.7 62.2,152.4 60.8,151.1 59.3,150.0\"/><polyline class=\"arc\" points=\"122.7,176.1 122.7,174.0 122.6,171.9 122.5,169.8 122.3,167.7 122.1,165.6 121.8,163.5 121.4,161.4 121.0,159.4 120.6,157.3 120.0,155.2 119.5,153.2 118.9,151.2 118.2,149.2 117.5,147.2 116.7,145.2 115.9,143.3\"/><text x=\"137.5\" y=\"161.2\" text-anchor=\"middle\">θ</text><text x=\"75.8\" y=\"151.1\" text-anchor=\"middle\">φ</text></svg><figcaption>Parallelogram of forces.</figcaption></figure>",
+   "w": 1
+  },
+  {
+   "src": "Practice Q10",
+   "title": "Frame-straightening chains",
+   "text": "A hydraulic cylinder from D pushes on point B with 3.5 kN. B is 450 mm above the ground, D is 400 mm left of the point below B and C is 250 mm right of it. Chain BA is horizontal to the left and chain BC runs to C. Find both chain tensions.",
+   "steps": [
+    [
+     "Free-body diagram of B",
+     "Cylinder pushes up-right along D→B. T_AB pulls left. T_BC pulls down-right toward C.",
+     []
+    ],
+    [
+     "Directions",
+     "D→B length = √(400² + 450²) = 602.08 mm → (0.6644, 0.7474)\nB→C length = √(250² + 450²) = 514.78 mm → (0.4856, −0.8742)",
+     [
+      "R1"
+     ]
+    ],
+    [
+     "Vertical equilibrium",
+     "3500 (0.7474) − T_BC (0.8742) = 0\nT_BC = 2992.5 N",
+     [
+      "E1"
+     ]
+    ],
+    [
+     "Horizontal equilibrium",
+     "3500 (0.6644) + T_BC (0.4856) − T_AB = 0\nT_AB = 3778.6 N",
+     [
+      "E1"
+     ]
+    ]
+   ],
+   "ans": "T_BC = 2992.5 N,   T_AB = 3778.6 N",
+   "check": "The sheet prints T_BC = 2992.159 N and T_AB = 3778.569 N, about 0.3 N or less from this exact-ratio working, probably from rounding.",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Chains BA and BC with the cylinder DB.\"><line class=\"aux\" x1=\"40.0\" y1=\"165.0\" x2=\"300.0\" y2=\"165.0\"/><line class=\"mem\" x1=\"60.0\" y1=\"75.0\" x2=\"220.0\" y2=\"75.0\"/><line class=\"mem\" x1=\"220.0\" y1=\"75.0\" x2=\"270.0\" y2=\"165.0\"/><line class=\"load\" x1=\"140.0\" y1=\"165.0\" x2=\"220.0\" y2=\"75.0\"/><polygon class=\"head\" points=\"220.0,75.0 216.5,85.4 210.1,79.7\"/><circle class=\"node\" cx=\"220.0\" cy=\"75.0\" r=\"4\"/><circle class=\"node\" cx=\"140.0\" cy=\"165.0\" r=\"4\"/><circle class=\"node\" cx=\"270.0\" cy=\"165.0\" r=\"4\"/><text x=\"50.0\" y=\"79.0\" text-anchor=\"middle\">A</text><text x=\"228.0\" y=\"67.0\" text-anchor=\"middle\">B</text><text x=\"282.0\" y=\"161.0\" text-anchor=\"middle\">C</text><text x=\"140.0\" y=\"183.0\" text-anchor=\"middle\">D</text><text x=\"150.0\" y=\"120.0\" text-anchor=\"middle\">3.5 kN</text></svg><figcaption>Chains BA and BC with the cylinder DB.</figcaption></figure>",
+   "w": 1
+  },
+  {
+   "src": "Practice Q11",
+   "title": "Lamp on five cords",
+   "text": "A 20 kg lamp F hangs from knot D. Cord DE rises at 30° to the right and cord CD is horizontal. At knot C, cord CA goes up-left on a 3-4-5 slope (3 across, 4 up) and cord CB goes down-left at 45°. Find all five tensions.",
+   "steps": [
+    [
+     "Lamp (cord DF)",
+     "T_DF = 20 × 9.8 = 196 N",
+     [
+      "W1",
+      "E1"
+     ]
+    ],
+    [
+     "Knot D, vertical",
+     "T_DE sin 30° = 196   →   T_DE = 392 N",
+     [
+      "E1",
+      "R1"
+     ]
+    ],
+    [
+     "Knot D, horizontal",
+     "T_CD = 392 cos 30° = 339.48 N",
+     [
+      "E1",
+      "R1"
+     ]
+    ],
+    [
+     "Knot C, vertical",
+     "0.8 T_AC − 0.7071 T_BC = 0\nT_BC (0.7071) = 0.8 T_AC",
+     [
+      "E1",
+      "R1"
+     ]
+    ],
+    [
+     "Knot C, horizontal",
+     "339.48 − 0.6 T_AC − 0.7071 T_BC = 0\n1.4 T_AC = 339.48",
+     [
+      "E1",
+      "R1"
+     ]
+    ],
+    [
+     "Solve",
+     "T_AC = 242.49 N      T_BC = 274.34 N",
+     []
+    ]
+   ],
+   "ans": "DF 196 N, DE 392 N, CD 339.5 N, BC 274.3 N, AC 242.5 N",
+   "check": "Matches the sheet (g = 9.8 m/s² assumed, as in Workshop Q1).",
+   "fig": "<figure><svg viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"Knots C and D.\"><line class=\"mem\" x1=\"108.7\" y1=\"122.5\" x2=\"49.8\" y2=\"44.0\"/><line class=\"mem\" x1=\"108.7\" y1=\"122.5\" x2=\"40.0\" y2=\"191.1\"/><line class=\"mem\" x1=\"108.7\" y1=\"122.5\" x2=\"206.8\" y2=\"122.5\"/><line class=\"mem\" x1=\"206.8\" y1=\"122.5\" x2=\"300.0\" y2=\"68.5\"/><line class=\"load\" x1=\"206.8\" y1=\"122.5\" x2=\"206.8\" y2=\"196.0\"/><polygon class=\"head\" points=\"206.8,196.0 202.5,185.9 211.1,185.9\"/><circle class=\"node\" cx=\"108.7\" cy=\"122.5\" r=\"4\"/><circle class=\"node\" cx=\"206.8\" cy=\"122.5\" r=\"4\"/><text x=\"39.8\" y=\"44.0\" text-anchor=\"middle\">A</text><text x=\"30.0\" y=\"199.1\" text-anchor=\"middle\">B</text><text x=\"116.7\" y=\"114.5\" text-anchor=\"middle\">C</text><text x=\"200.8\" y=\"114.5\" text-anchor=\"middle\">D</text><text x=\"312.0\" y=\"68.5\" text-anchor=\"middle\">E</text><text x=\"236.8\" y=\"196.0\" text-anchor=\"middle\">196 N</text><text x=\"66.3\" y=\"145.6\" text-anchor=\"middle\">45°</text><text x=\"263.8\" y=\"112.6\" text-anchor=\"middle\">30°</text></svg><figcaption>Knots C and D.</figcaption></figure>",
+   "w": 1
+  }
+ ],
+ "W": [
+  [
+   1,
+   "Basics of mechanics",
+   "Workshop 1–3, Practice 1–11"
+  ],
+  [
+   2,
+   "Spring and pulley systems",
+   "Workshop sheet (scanned pages), Practice 1–9"
+  ],
+  [
+   3,
+   "Rigid bodies",
+   "Workshop 1–3, Practice 1–9"
+  ],
+  [
+   4,
+   "Trusses",
+   "Workshop sheet, Practice 1–10"
+  ],
+  [
+   5,
+   "Mechanical properties of materials",
+   "Workshop sheet, Practice 1–4"
+  ],
+  [
+   6,
+   "Materials processing",
+   "Workshop sheet, Practice 1–3"
+  ],
+  [
+   7,
+   "Axial member design",
+   "Workshop 1–3, Practice sheet"
+  ],
+  [
+   8,
+   "Beams: shear and bending",
+   "Workshop 1–2, Practice sheet (two questions numbered 4)"
+  ],
+  [
+   9,
+   "Beam design",
+   "Workshop 1–3, Practice 1–8"
+  ],
+  [
+   10,
+   "Frames and machines I",
+   "Workshop 1–3, Practice 1–12"
+  ],
+  [
+   11,
+   "Frames and machines II",
+   "Workshop 1–3, Practice 1–10"
+  ]
+ ]
+}
