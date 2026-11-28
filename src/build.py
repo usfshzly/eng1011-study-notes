@@ -81,6 +81,19 @@ try:
             s[2][:] = [r for r in s[2] if r in ids]
 except ImportError:
     N, H = {}, {}
+# Plain-English explanation for each step (src/explain.py), one per step, shown above the working.
+import explain
+for q in Q:
+    why = explain.EXPLAIN.get(q["w"], {}).get(q["src"])
+    if why is None:
+        continue
+    assert len(why) == len(q["steps"]), f"explain W{q['w']} {q['src']}: {len(why)} explanations for {len(q['steps'])} steps"
+    for s, t in zip(q["steps"], why):
+        s += [None] * (4 - len(s)) + [t]
+missing = [f"W{q['w']} {q['src']}" for q in Q if len(q["steps"][0]) < 5]
+if missing:
+    print(f"  {len(missing)} questions without step explanations yet")
+
 data = json.dumps({"F": F, "Q": Q, "W": W, "N": N, "H": H}, ensure_ascii=False).replace("</", "<\\/")
 html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read().replace("/*DATA*/", data)
 out = args.out

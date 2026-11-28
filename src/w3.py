@@ -308,10 +308,10 @@ Q = [
         ["Coordinates (bend at the origin)", f"A = (−3 cos 30°, 3 sin 30°) = ({n(A3[0],3)}, {n(A3[1],2)}) m;  B = (4, 0)\nN_A direction (sin 30°, cos 30°) = (0.5, 0.866)", ["R1"]],
         ["ΣM about B", f"Moment of N_A: ({n(A3[0]-4,3)})(0.866N_A) − (1.5)(0.5N_A) = {n(mom_NA,3)} N_A\nMoment of 4w at x = 2: (2 − 4)(−4w) = 8w\n{n(mom_NA,3)} N_A + 8w = 0   →   N_A = {n(q3_NA,4)} w", ["E2", "RB1"]],
         ["Pin forces", f"ΣFx: Bₓ + 0.5N_A = 0   →   Bₓ = {n(q3_Bx,4)} w\nΣFy: B_y + 0.866N_A − 4w = 0   →   B_y = {n(q3_By,4)} w\n|B| = √(Bₓ² + B_y²) = {n(q3_B,4)} w", ["E1", "R2"]],
-        ["Apply the limits", f"Roller: {n(q3_NA,4)} w ≤ 4000   →   w ≤ {n(q3_wA,0)} N/m\nPin: {n(q3_B,4)} w ≤ 8000   →   w ≤ {n(q3_wB,0)} N/m\nThe smaller one governs.", []],
-        ["Behaviour and values", f"w_max = {n(q3_w,0)} N/m ≈ {n(q3_w/1000,2)} kN/m, set by the pin. N_A is positive, so the roller pushes as assumed. Check ΣM about the bend: moments of N_A, Bₓ and B_y about the origin balance the 4w load ✓", ["E2"]],
+        ["Apply the limits", f"Roller: {n(q3_NA,4)} w ≤ 4000   →   w ≤ {n(q3_wA*1000,0)} N/m\nPin: {n(q3_B,4)} w ≤ 8000   →   w ≤ {n(q3_wB*1000,0)} N/m\nThe smaller one governs.", []],
+        ["Behaviour and values", f"w_max = {n(q3_w*1000,0)} N/m ≈ {n(q3_w,2)} kN/m, set by the pin. N_A is positive, so the roller pushes as assumed. Check ΣM about the bend: moments of N_A, Bₓ and B_y about the origin balance the 4w load ✓", ["E2"]],
      ],
-     "ans": f"w_max ≈ {n(q3_w/1000,2)} kN/m (pin B governs; N_A = {n(q3_NA,4)}w, |B| = {n(q3_B,3)}w)",
+     "ans": f"w_max ≈ {n(q3_w,2)} kN/m (pin B governs; N_A = {n(q3_NA,4)}w, |B| = {n(q3_B,3)}w)",
      "check": "No workshop solution slides for Week 3; checked by substitution (moment about the bend balances)."},
 
     {"src": "Practice Q1", "title": "Resultant moment on a bent frame",

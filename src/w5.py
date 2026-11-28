@@ -351,7 +351,7 @@ Q = [
      "steps": [
         ["Yield point", f"ε_y = σ_y/E = 100/10 000 = {p3_ey}  → point (0.01, 100 MPa)", ["M3"], S52 + ": Yield Stress"],
         ["UTS point", "Uniform elongation ends at the UTS: (0.10, 150 MPa).", [], S52 + ": Ultimate Tensile Strength & Uniform Elongation"],
-        ["Fracture point", f"Ductility is the plastic strain after fracture, so add back the elastic part: ε_f = 0.20 + 80/10 000 = {p3_ef}  → (0.208, 80 MPa)", ["MP1"], S52 + ": Fracture point and Ductility"],
+        ["Fracture point", f"Ductility is the plastic strain after fracture, so add back the elastic part: ε_f = 0.20 + 80/10 000 = {n(p3_ef,3)}  → (0.208, 80 MPa)", ["MP1"], S52 + ": Fracture point and Ductility"],
         ["(b) Scale the axes", f"A₀ = π(5)² = {n(p3_A,1)} mm²; F = σA₀: {n(p3_F['yield'],2)} kN, {n(p3_F['UTS'],2)} kN, {n(p3_F['fracture'],2)} kN\nΔl = εl₀ with l₀ = 300 mm: 3 mm, 30 mm, 62.4 mm. The shape is identical.", ["M1", "M2"], S51 + ": Measuring mechanical properties (stress and strain remove the effect of specimen size)"],
      ],
      "ans": f"(a) Points (0.01, 100), (0.10, 150), (0.208, 80) MPa. (b) Same curve with (3 mm, {n(p3_F['yield'],2)} kN), (30 mm, {n(p3_F['UTS'],2)} kN), (62.4 mm, {n(p3_F['fracture'],2)} kN).",
