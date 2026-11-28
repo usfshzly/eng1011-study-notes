@@ -31,6 +31,7 @@ src/build.py          joins every week into one page (runs each week's checks fi
 src/layout.py         generates src/template.html: top bar, week sidebar, home cards, search
 src/components.css    cards, steps, formula chips and diagram styles
 src/week1.json        Week 1 questions and the main formula registry
+src/notes.py          each week's Introduction and explanation, plus the home-page intro
 src/formulas_extra.py formulas shared from Week 3 on (moments, distributed loads, supports)
 src/wN.py             one module per week: new formulas F, questions Q, and check()
 src/svg.py            small SVG drawing helpers (members, forces, supports, springs, pulleys, dimensions)
@@ -48,6 +49,12 @@ Every number in the steps is computed in Python, and `check()` asserts it agains
 1. Write `src/wN.py` following `src/w2.py`: `F` (new formulas with a source), `Q` and `check()`.
 2. Run `python3 src/build.py --weeks N --out /tmp/preview.html` until the checks pass, and look at the preview.
 3. Add `N` to `PUBLISH` at the top of `src/build.py`, then commit and push.
+
+## Editing a week's explanation
+
+Edit that week's entry in `src/notes.py`: an intro paragraph, the outcomes, and sections of
+`(heading, text, [formula IDs], source)`. In the text, a line starting `- ` is a bullet and a line
+starting `> ` is a formula line. Every section names the pre-workshop slide video it is based on.
 
 ## Changing the layout
 

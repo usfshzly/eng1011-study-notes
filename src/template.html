@@ -54,6 +54,9 @@ main{min-width:0;padding:0 0 60px}
 footer.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:12px;font-size:.8rem;color:var(--dim);text-align:center}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px}.pager a{flex:1;border:1px solid var(--line);border-radius:6px;padding:10px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
 .pager a small{display:block;color:var(--dim);font-size:.78rem}.pager a.next{text-align:right}.pager a:hover{border-color:var(--accent)}
+h2.sec{font-size:1.55rem;font-weight:600;margin:30px 0 12px;padding-top:4px}.body>h2.sec:first-child{margin-top:4px}.card ul,.card ol{margin:6px 0 8px;padding-left:22px}.card li{margin:3px 0}.cite.from{margin-top:10px}.label{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:14px 0 4px}
+#side .grp{margin:0}#side .grp>summary{font-weight:500;font-size:.93rem;padding:4px 6px;color:var(--ink)}#side .grp>ul{margin-left:4px}.n{font-size:.78rem;font-weight:400;color:var(--dim)}
+.qgrp{margin:28px 0 0}.qgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:6px}.qgrp>summary::-webkit-details-marker{display:none}.qgrp>summary h2.sec{margin:0}.qgrp>summary::after{content:'';margin-left:auto;width:9px;height:9px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.qgrp:not([open])>summary::after{transform:rotate(-45deg)}
 @media(max-width:900px){.top{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'b t' 's s';height:auto;row-gap:8px;padding:10px 12px}.brand{grid-area:b}.tools{grid-area:t}.search{grid-area:s;max-width:none}html{scroll-padding-top:120px}.brand span{display:none}.brand b{font-size:1.1rem}
  .shell{grid-template-columns:minmax(0,1fr)}.menu{display:block}.theme{border:0;padding:0}
  #side{display:none;position:fixed;left:0;right:0;top:var(--hh,108px);bottom:0;height:auto;z-index:15;background:var(--paper);border-right:0;padding:16px}body.open #side{display:block}
@@ -100,7 +103,7 @@ const FM=Object.fromEntries(D.F.map(f=>[f[0],f]));
 const QI=D.Q.map((q,i)=>[q,i]);
 const weekQs=n=>QI.filter(([q])=>q.w===n);
 const ref=id=>`<a class="ref" href="#f-${id}" data-f="${id}" title="${esc(FM[id][3])}"><b>${id}</b> ${esc(FM[id][1])} · ${esc(FM[id][3])}</a>`;
-const step=(s,i)=>`<div class="step"><strong>Step ${i+1}: ${esc(s[0])}</strong><div class="eq">${esc(s[1])}</div>${s[2].map(ref).join('')}${s[3]?`<div class="cite">Source: ${esc(s[3])}</div>`:''}</div>`;
+const step=(s,i)=>`<div class="step"><strong>Step ${i+1}: ${esc(s[0])}</strong><div class="eq">${esc(s[1])}</div>${s[2].map(ref).join('')}${s[3]?`<div class="cite from">Source: ${esc(s[3])}</div>`:''}</div>`;
 const formulas=list=>list.map(f=>`<section class="card" id="f-${f[0]}"><span class="src">${f[0]}</span><h3>${esc(f[1])}</h3><div class="eq">${esc(f[2])}</div><div class="small">Reference: ${esc(f[3])} · Week ${f[4]}</div></section>`).join('');
 const card=(q,i)=>`<section class="card" id="q${i}"><span class="src">${esc(q.src)}</span><h3>${esc(q.title)}</h3>${q.text.split('\n').map(t=>`<p>${esc(t)}</p>`).join('')}${q.fig}<div class="steps"></div><button class="btn" data-step="${i}">Show step 1 of ${q.steps.length}</button><button class="btn alt" data-all="${i}">Show all</button><details><summary>Answer</summary><div class="eq">${esc(q.ans)}</div><p class="small">${esc(q.check)}</p></details></section>`;
 const foot=`<footer class="foot">Unofficial student notes. Not affiliated with or endorsed by Monash University.</footer>`;
@@ -109,30 +112,40 @@ function pager(n){const p=D.W[n-2],x=D.W[n];return `<nav class="pager" aria-labe
 function home(){
  const cards=D.W.map(w=>{const c=weekQs(w[0]).length;return `<a class="wcard" href="#w${w[0]}"><i aria-hidden="true">→</i><b>Week ${w[0]}: ${esc(w[1])}</b><span>${esc(w[4]||'')}</span><em>${c?c+' worked questions':'Not written yet'}</em></a>`}).join('')+
  `<a class="wcard" href="#formulas"><i aria-hidden="true">→</i><b>Formula references</b><span>Every formula used in the steps, with its ID and where it comes from.</span><em>${D.F.length} formulas</em></a>`;
- return page_('ENG1011 Study Notes',`<p class="lead">Unofficial student notes for ENG1011 Engineering Methods, organised by week. Each week has the workshop and practice questions reworded with redrawn diagrams, step-by-step solutions you reveal one at a time, and the final answer checked against the unit's sheets.</p><div class="grid">${cards}</div><div class="note"><b>Unofficial student notes.</b> Not affiliated with or endorsed by Monash University. Built from the optional workshop and practice questions only; quizzes, tests and project work are not included.</div>`);
+ const H=D.H||{};
+ return page_('ENG1011 Study Notes',`<p class="lead">Unofficial student notes for ENG1011 Engineering Methods, organised by week. Each week opens with an introduction and explanation of the topic, then the workshop and practice questions reworded with redrawn diagrams, step-by-step solutions you reveal one at a time, and the final answer checked against the unit's sheets.</p>${H.about?`<h2 class="sec">Introduction</h2><section class="card"><h3>How the unit fits together</h3>${md(H.about)}</section><section class="card"><h3>How to use these notes</h3><ol>${H.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section><h2 class="sec">Weeks</h2>`:''}<div class="grid">${cards}</div><div class="note"><b>Unofficial student notes.</b> Not affiliated with or endorsed by Monash University. Built from the optional workshop and practice questions only; quizzes, tests and project work are not included.</div>`);
 }
+// Workshop and practice questions are grouped by the prefix of their source tag.
+const GROUPS=[['Workshop','Workshop questions'],['Practice','Practice questions']];
+function groups(qs){return GROUPS.map(([k,l])=>[k,l,qs.filter(([q])=>q.src.startsWith(k))]).filter(g=>g[2].length)}
+function md(t){let o='',ul=[],eq=[];const flush=()=>{if(ul.length){o+='<ul>'+ul.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';ul=[]}if(eq.length){o+=`<div class="eq">${esc(eq.join('\n'))}</div>`;eq=[]}};
+ for(const l of t.split('\n')){if(l.startsWith('- ')){if(eq.length)flush();ul.push(l.slice(2))}else if(l.startsWith('> ')){if(ul.length)flush();eq.push(l.slice(2))}else{flush();if(l.trim())o+=`<p>${esc(l)}</p>`}}flush();return o}
+function notes(n){const N=(D.N||{})[n];if(!N)return '';
+ return `<h2 class="sec" id="w${n}-intro">Introduction and explanation</h2><section class="card"><h3>What this week is about</h3>${md(N.intro)}${N.outcomes?`<p class="label">By the end of the week you should be able to</p><ul>${N.outcomes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</section>`+
+  N.sections.map(s=>`<section class="card"><h3>${esc(s[0])}</h3>${md(s[1])}${(s[2]||[]).filter(id=>FM[id]).map(ref).join('')}${s[3]?`<div class="cite from">Source: ${esc(s[3])}</div>`:''}</section>`).join('')}
 function view(p){
  if(p==='home')return home();
  if(p==='formulas')return page_('Formula references','<p class="lead">Every formula has an ID. Worked steps link back here.</p>'+formulas(D.F)+pager(12));
  const n=+p.slice(1),w=D.W[n-1],qs=weekQs(n);
- if(!qs.length)return page_(`Week ${n}: ${w[1]}`,`<p class="lead">Worked solutions for this week are not written yet.</p><section class="card"><h3>Source questions</h3><p>${esc(w[2])}</p></section>`+pager(n));
- return page_(`Week ${n}: ${w[1]}`,`<p class="lead">${esc(w[3]||'')}</p>`+qs.map(([q,i])=>card(q,i)).join('')+pager(n));
+ if(!qs.length)return page_(`Week ${n}: ${w[1]}`,notes(n)+`<p class="lead">Worked solutions for this week are not written yet.</p><section class="card"><h3>Source questions</h3><p>${esc(w[2])}</p></section>`+pager(n));
+ return page_(`Week ${n}: ${w[1]}`,notes(n)+`<div id="w${n}-questions"></div><p class="lead">${esc(w[3]||'')}</p>`+groups(qs).map(([k,l,g])=>`<details class="qgrp" open id="w${n}-${k.toLowerCase()}"><summary><h2 class="sec">${l}</h2><span class="n">${g.length} questions</span></summary>${g.map(([q,i])=>card(q,i)).join('')}</details>`).join('')+pager(n));
 }
 function side(){
  const cur=location.hash.slice(1);
  $('#side').innerHTML=`<a class="solo" href="#home" ${page==='home'?'aria-current="page"':''}>Home</a>`+D.W.map(w=>{const qs=weekQs(w[0]),on=page==='w'+w[0];
-  return `<details ${on?'open':''}><summary>Week ${w[0]}: ${esc(w[1])}</summary><ul>${qs.length?qs.map(([q,i])=>`<li><a href="#q${i}" title="${esc(q.src+' · '+q.title)}" ${cur==='q'+i?'aria-current="true"':''}>${esc(q.src)}: ${esc(q.title)}</a></li>`).join(''):`<li><a class="none" href="#w${w[0]}">Not written yet</a></li>`}</ul></details>`}).join('')+
+  return `<details ${on?'open':''}><summary>Week ${w[0]}: ${esc(w[1])}</summary><ul>${(D.N||{})[w[0]]?`<li><a href="#w${w[0]}-intro" ${cur==='w'+w[0]+'-intro'?'aria-current="true"':''}>Introduction and explanation</a></li>`:''}${qs.length?groups(qs).map(([k,l,g])=>`<li><details class="grp" ${g.some(([q,i])=>cur==='q'+i)?'open':''}><summary><span>${l} <span class="n">${g.length}</span></span></summary><ul>${g.map(([q,i])=>`<li><a href="#q${i}" title="${esc(q.src+' · '+q.title)}" ${cur==='q'+i?'aria-current="true"':''}>${esc(q.src.replace(k+' ',''))}: ${esc(q.title)}</a></li>`).join('')}</ul></details></li>`).join(''):`<li><a class="none" href="#w${w[0]}">Not written yet</a></li>`}</ul></details>`}).join('')+
   `<a class="solo" href="#formulas" ${page==='formulas'?'aria-current="page"':''}>Formula references</a>`;
 }
 let page='';
 function route(){
  let h=location.hash.slice(1)||'home',target=null;
  if(/^q\d+$/.test(h)&&D.Q[+h.slice(1)]){target=h;h='w'+D.Q[+h.slice(1)].w}
+ else if(/^w\d+-(intro|questions)$/.test(h)){target=h;h=h.split('-')[0]}
  else if(/^f-/.test(h)&&FM[h.slice(2)]){target=h;h='formulas'}
  if(!/^(home|w([1-9]|1[01])|formulas)$/.test(h))h='home';
  if(h!==page){page=h;$('#main').innerHTML=view(h);document.title=(h==='home'?'':(h==='formulas'?'Formula references':`Week ${h.slice(1)}`)+' · ')+'ENG1011 Study Notes'}
  side();document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
- if(target){const el=document.getElementById(target);if(el){el.scrollIntoView({block:'start'});if(target.startsWith('f-')){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}}
+ if(target){const el=document.getElementById(target);if(el){const g=el.closest('details');if(g)g.open=true;el.scrollIntoView({block:'start'});if(target.startsWith('f-')){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}}
  else scrollTo(0,0);
 }
 new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px')).observe($('.top'));

@@ -68,7 +68,20 @@ for q in Q:
     for k in ("src", "title", "text", "steps", "ans", "check"):
         assert q.get(k), (q.get("src"), k)
 
-data = json.dumps({"F": F, "Q": Q, "W": W}, ensure_ascii=False).replace("</", "<\\/")
+try:
+    import notes
+    H = notes.HOME
+    # Explanations are shown for every week, even one whose questions are not published yet.
+    # Formula chips must exist, except ones defined by an unpublished week, which are dropped.
+    N = notes.NOTES
+    for n, v in N.items():
+        for s in v["sections"]:
+            for r in s[2]:
+                assert r in ids or (ONLY and n not in ONLY), f"notes week {n}: unknown formula {r}"
+            s[2][:] = [r for r in s[2] if r in ids]
+except ImportError:
+    N, H = {}, {}
+data = json.dumps({"F": F, "Q": Q, "W": W, "N": N, "H": H}, ensure_ascii=False).replace("</", "<\\/")
 html = open(os.path.join(HERE, "template.html"), encoding="utf-8").read().replace("/*DATA*/", data)
 out = args.out
 open(out, "w", encoding="utf-8").write(html)
