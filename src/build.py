@@ -7,7 +7,7 @@ Each wN.py defines:
   LEAD   optional lead sentence for the week
   check() runs the asserts (called here before anything is written)
 """
-import argparse, importlib, json, os, sys
+import argparse, importlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -90,6 +90,35 @@ for q in Q:
     assert len(why) == len(q["steps"]), f"explain W{q['w']} {q['src']}: {len(why)} explanations for {len(q['steps'])} steps"
     for s, t in zip(q["steps"], why):
         s += [None] * (4 - len(s)) + [t]
+# Exact forms from common.n() arrive marked \ue000…\ue001. Bracket one when it touches another symbol,
+# so 10/(100π), (√3/2)F and (−225√2)² read correctly, then drop the marks.
+MARK = re.compile("\ue000([^\ue001]*)\ue001")
+TOUCH = re.compile(r"[\w(²³√·×/^]")
+
+
+def bracket(s):
+    def one(m):
+        e, a, b = m.group(1), s[m.start() - 1:m.start()], s[m.end():m.end() + 1]
+        plain = "/" not in e and not e.startswith("−")
+        tight = a == "/" or bool(TOUCH.match(b)) and not (plain and b == "·") or (("/" in e or e.startswith("−")) and a in ("·", "×", "^"))
+        return f"({e})" if tight else e
+    return MARK.sub(one, s)
+
+
+def unmark(x):
+    if isinstance(x, str):
+        return bracket(x)
+    if isinstance(x, list):
+        return [unmark(v) for v in x]
+    if isinstance(x, dict):
+        return {k: unmark(v) for k, v in x.items()}
+    return x
+
+
+Q[:] = unmark(Q)
+F[:] = unmark(F)
+assert "\ue000" not in json.dumps([Q, F]), "unbracketed exact form"
+assert not re.search(r'="[^"]*[√π]', json.dumps(Q, ensure_ascii=False)), "exact form inside an SVG attribute"
 # Answer boxes for practice questions: the numbers the reader's typed answers are checked against.
 import answers
 for q in Q:

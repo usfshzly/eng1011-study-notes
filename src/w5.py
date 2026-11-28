@@ -362,11 +362,11 @@ Q = [
              "(i) Name the bonding in each. (ii) A 2 m solid round tie-rod carries 50 kN without yielding: find the minimum area for each. (iii) Find each rod's mass and cost. (iv) Find each specific strength σ_y/ρ. (v) Apart from cost, why is silicon carbide a poor choice?",
      "steps": [
         ["(i) Bonding", "Steel, aluminium alloy and titanium alloy: metallic. Silicon carbide (a ceramic): ionic and covalent. Polypropylene (a polymer): covalent along the chains with secondary bonds between chains.", [], S54 + ": Atomic Bonding table; Ionic, Covalent, Metallic and Secondary Bonding slides"],
-        ["(ii) Minimum area", "A = F/σ_y = 50 000 N / σ_y\n" + "\n".join(f"{nm}: {n(A,1)} mm²" for nm, A, m, c, ss in p4), ["M1"]],
-        ["(iii) Mass and cost", "m = ρ A L with L = 2 m; cost = m × price\n" + "\n".join(f"{nm}: {n(m,2)} kg, ${n(c,2)}" for nm, A, m, c, ss in p4), []],
-        ["(iv) Specific strength", "\n".join(f"{nm}: {n(ss,4)} MPa per kg/m³" for nm, A, m, c, ss in p4) + "\nTitanium is best, then silicon carbide and aluminium; polypropylene and steel are lowest.", ["MP4"]],
+        ["(ii) Minimum area", "A = F/σ_y = 50 000 N / σ_y\n" + "\n".join(f"{nm}: {dec(A,1)} mm²" for nm, A, m, c, ss in p4), ["M1"]],
+        ["(iii) Mass and cost", "m = ρ A L with L = 2 m; cost = m × price\n" + "\n".join(f"{nm}: {dec(m,2)} kg, ${dec(c,2)}" for nm, A, m, c, ss in p4), []],
+        ["(iv) Specific strength", "\n".join(f"{nm}: {dec(ss,4)} MPa per kg/m³" for nm, A, m, c, ss in p4) + "\nTitanium is best, then silicon carbide and aluminium; polypropylene and steel are lowest.", ["MP4"]],
         ["(v) Why not silicon carbide", "Its yield strength equals its UTS: it has no plastic region, so it is brittle and would fracture suddenly, with little warning and low toughness, from any flaw or overload. A tie should yield visibly before it breaks.", [], S52 + ": Toughness (tough versus brittle curves)"],
      ],
-     "ans": "Lightest: titanium (" + n(p4[2][2], 2) + " kg) but dearest ($" + n(p4[2][3], 2) + "); cheapest: aluminium ($" + n(p4[1][3], 2) + "). Areas: " + ", ".join(f"{n(A,1)}" for _, A, *_ in p4) + " mm².",
-     "check": "Matches the sheet. The sheet's titanium and SiC costs ($23.10, $24.50) use masses rounded to 0.66 and 0.98 kg; unrounded they are $" + n(p4[2][3], 2) + " and $" + n(p4[3][3], 2) + ". The 'identify on the plot' part of (iv) needs the sheet's chart and is not reproduced."},
+     "ans": "Lightest: titanium (" + dec(p4[2][2], 2) + " kg) but dearest ($" + dec(p4[2][3], 2) + "); cheapest: aluminium ($" + dec(p4[1][3], 2) + "). Areas: " + ", ".join(f"{dec(A,1)}" for _, A, *_ in p4) + " mm².",
+     "check": "Matches the sheet. The sheet's titanium and SiC costs ($23.10, $24.50) use masses rounded to 0.66 and 0.98 kg; unrounded they are $" + dec(p4[2][3], 2) + " and $" + dec(p4[3][3], 2) + ". The 'identify on the plot' part of (iv) needs the sheet's chart and is not reproduced."},
 ]

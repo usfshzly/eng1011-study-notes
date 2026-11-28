@@ -35,10 +35,59 @@ def solve(A, b):
     return [M[i][n] / M[i][i] for i in range(n)]
 
 
+EXACT = True  # write surds, fractions and π multiples exactly (3√2, 490/3, 1024π)
+
+
+def _primes(q):
+    p, out = 2, set()
+    while q > 1:
+        while q % p == 0:
+            out.add(p)
+            q //= p
+        p += 1
+    return out
+
+
+def exact(v):
+    """Exact form of v as a√r·π^k / q with small q, or None if v is not one.
+    Only used when v has no short decimal, so 2.25 stays 2.25 but 4.2426… becomes 3√2."""
+    if v == 0 or abs(v) > 1e7:
+        return None
+    for k in (0, 1):  # without π first, then with π
+        for r in (1, 2, 3, 5, 6, 7, 10, 13):  # square-free roots
+            for q in range(1, 101):
+                a = v * q / (sqrt(r) * pi ** k)
+                A = round(a)
+                if A == 0 or abs(a - A) > 1e-10 * max(1, abs(a)) or abs(A) > 100000:
+                    continue
+                if r == 1 and k == 0 and q == 1:
+                    return None  # a whole number: no exact form needed
+                gcd = math.gcd(A, q)
+                A, q = A // gcd, q // gcd
+                if r == 1 and not k and _primes(q) <= {2, 5}:
+                    return None  # a decimal that ends (493.75): keep it as a decimal
+                if q > (4 if k else 12 if r > 1 else 30) or len(str(abs(A))) + len(str(q)) * (q > 1) > 6:
+                    return None  # an exact form longer than the decimal is no help
+                num = ("−" if A < 0 else "") + (str(abs(A)) if abs(A) != 1 or (r == 1 and not k) else "")
+                num += (f"√{r}" if r > 1 else "") + ("π" if k else "")
+                return num + (f"/{q}" if q > 1 else "")
+    return None
+
+
 def n(v, d=2):
-    """Format a number with d decimals, using a true minus sign."""
+    """Format a number with d decimals, using a true minus sign.
+    If rounding to d decimals would lose digits and v is a surd, fraction or π multiple, write it exactly."""
+    if EXACT and abs(v - round(v, d)) > 1e-9 * max(1, abs(v)):
+        e = exact(v)
+        if e:
+            return f"\ue000{e}\ue001"  # marked so the build can bracket it next to other symbols
     s = f"{v:,.{d}f}".replace(",", " ")
     return s.replace("-", "−")
+
+
+def dec(v, d=2):
+    """Always a decimal, never an exact form (for prices, masses and other measured quantities)."""
+    return f"{v:,.{d}f}".replace(",", " ").replace("-", "−")
 
 
 def s(v, sig=4):

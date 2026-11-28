@@ -156,7 +156,11 @@ function show(p){location.hash=p;route()}
 function theme(t){const r=document.documentElement;t==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=t;$('#theme').value=t;try{localStorage.setItem('eng1011-theme',t)}catch(_){}}
 function more(i,all){const q=D.Q[i],c=$('#q'+i),box=c.querySelector('.steps'),b=c.querySelector('[data-step]');do{const n=box.children.length;if(n<q.steps.length)box.insertAdjacentHTML('beforeend',step(q.steps[n],n))}while(all&&box.children.length<q.steps.length);const n=box.children.length;b.disabled=n===q.steps.length;c.querySelector('[data-all]').hidden=b.disabled;b.textContent=b.disabled?'All steps shown':`Show step ${n+1} of ${q.steps.length}`}
 // Answer checking for practice questions. num() reads what was typed: 3 439.2, 3,439.2, -10, −10, 2.4e3, 36.9×10^6.
-function num(s){s=s.replace(/[−–]/g,'-').replace(/[\s,]/g,'').replace(/×10\^?/,'e');return s&&isFinite(s)?+s:NaN}
+// Exact forms work too: 3√2, 3sqrt2, 490/3, 100π, 100pi, (√3/2)*4.
+function num(s){s=s.replace(/[−–]/g,'-').replace(/[\s,]/g,'').replace(/×10\^?/,'e').replace(/sqrt/gi,'√').replace(/pi/gi,'π');if(s&&isFinite(s))return +s;
+ if(!s||!/^[\d.eE+\-*/()√π]+$/.test(s))return NaN;
+ const t=s.replace(/([\d.)π])(?=[√π(])/g,'$1*').replace(/π(?=[\d.])/g,'π*').replace(/√(\d*\.?\d+)/g,'Math.sqrt($1)').replace(/√\(/g,'Math.sqrt(').replace(/π/g,'Math.PI');
+ try{const v=Function('"use strict";return('+t+')')();return typeof v==='number'&&isFinite(v)?v:NaN}catch(e){return NaN}}
 function close(typed,want){
   // Within 1% (forgives 3-sig-fig rounding), or 0.01 when the answer is 0.
   // The size is what's checked: many answers give the direction as a word, e.g. "250 N (left)".

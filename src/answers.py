@@ -6,14 +6,19 @@ Questions whose answer has no clean numbers (sketches, words, formulas) get no a
 import re
 
 SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
-NUM = r"[−-]?\d+(?:[    ]\d{3})*(?:\.\d+)?(?:×10[⁻⁰-⁹]+)?"
+EXACT = r"[−-]?(?:\d*√\d+|\d*π)(?:/\d+)?|[−-]?\d+/\d+(?![\d.])"  # 3√2, 225π/4, 490/3
+NUM = EXACT + r"|[−-]?\d+(?:[    ]\d{3})*(?:\.\d+)?(?:×10[⁻⁰-⁹]+)?"
 UNIT = r"(?:kN·m|N·m|kN/m|N/m|MPa|GPa|mm⁴|mm²|mm|kN|kg|N|m|μN|°|%)?"
-SKIP = re.compile(r"√|tan⁻¹|\[|\ba/b\b|M = \d+, \d")  # symbolic answers or lists
+SKIP = re.compile(r"√\(|\(√|tan⁻¹|\[|\ba/b\b|M = \d+, \d")  # symbolic answers or lists
 # Answers that parse but are really words, prices or lists: no boxes for these.
 NONE = {(4, "Practice Q1"), (5, "Practice Q4"), (8, "Practice Q4b")}
 
 
 def val(s):
+    m = re.fullmatch(r"([−-]?)(\d*)(?:√(\d+))?(π?)(?:/(\d+))?", s.strip())
+    if m and (m[3] or m[4] or m[5]):
+        v = float(m[2] or 1) * (float(m[3]) ** 0.5 if m[3] else 1) * (3.141592653589793 if m[4] else 1) / float(m[5] or 1)
+        return -v if m[1] else v
     s = re.sub(r"\s", "", s.replace("−", "-"))
     if "×10" in s:
         a, e = s.split("×10")
@@ -24,6 +29,8 @@ def val(s):
 def parts(ans):
     if SKIP.search(ans):
         return []
+    # (2725/24)×10⁶ -> one plain number
+    ans = re.sub(r"\(([^()]+)\)×10([⁻⁰-⁹]+)", lambda m: repr(val(m[1]) * 10 ** int(m[2].translate(SUP))), ans)
     out = []
     for seg in re.split(r"[,;]|\s{2,}|\(|\)", ans):
         m = re.match(rf"\s*(.*?)\s*(?:=|≈)?\s*({NUM})\s*({UNIT})", seg)
