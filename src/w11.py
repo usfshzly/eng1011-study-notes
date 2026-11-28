@@ -166,7 +166,10 @@ def check():
     Dforce = (-(onC[0] + onB[0]), -(onC[1] + onB[1]))
     assert abs(Dforce[0]) < 1e-6 and abs(Dforce[1] - h_W) < 1e-6
     MD = -(mom(rel(h_C, h_D), onC) + mom(rel(h_B, h_D), onB))
-    same(MD / 1000, h_M, rel=1e-9, what="M_D two ways")
+    # MD is CCW-positive. W at G (left of D) turns the upper part CCW about D, so the base
+    # must hold it with a clockwise (negative) moment of the same size as h_M = W·L.
+    assert MD < 0, "moment at D should be clockwise on the upper part"
+    same(-MD / 1000, h_M, rel=1e-9, what="M_D two ways")
     # WQ2
     same(d_T, 1531.25); same(d_FG, 4364.06, rel=1e-6); same(d_Hx, -3445.31, rel=1e-6)
     same(d_FoS, 5.729, rel=1e-3); assert not close(d_FoS, 5.72, rel=1e-3)
@@ -194,9 +197,10 @@ def check():
     same(p6_FDE, 375); same(p6_Bf, 639.5, rel=1e-4); same(p6_C, 601.8, rel=1e-4); same(p6_FA, 588.7, rel=1e-4)
     # PQ7
     same(p7_N, 3668.6599, rel=1e-7); same(p7_MA, 5547.836, rel=1e-6)
-    same(p7_Cx, 2894.13, rel=1e-6); same(abs(p7_Cy), 1324.52, rel=1e-6); same(p7_FC, 3182.82, rel=1e-6)
+    assert p7_Cx < 0                                                                  # C pulls BC to the left
+    same(abs(p7_Cx), 2894.13, rel=5e-6); same(abs(p7_Cy), 1324.52, rel=5e-6); same(p7_FC, 3182.82, rel=5e-6)  # sheet gives 2 dp
     # whole system ΣFx, ΣFy (not used as such)
-    assert abs(p7_N * cos(45) + 600 * sin(30) - p7_Cx) < 1e-6
+    assert abs(p7_N * cos(45) + 600 * sin(30) + p7_Cx) < 1e-6
     # PQ8
     same(t_D, 93.75); same(t_E, 206.25); same(abs(t_Axleg), 400); same(abs(t_Cx), 400); same(abs(t_Cy), 112.5)
     same(t_MC, 165); same(t_NAC, 376.25); same(t_NCE, 123.75); same(t_Mmax, 70.898, rel=1e-5)
@@ -204,7 +208,8 @@ def check():
     # DCB ΣM_C (not used): D (0, Dy) at (−0.8, −0.6), B (−Ax_top..) at (0.8, 0.6)
     assert abs(mom((-0.8, -0.6), (0, t_D)) + mom((0.8, 0.6), (-400, -t_E))) < 1e-9
     # PQ9
-    same(c_FCD, 1211.622, rel=1e-6); same(c_Bx, -400); same(c_By, -1125); same(c_F, 562.5); same(c_MA, 11.25)
+    same(c_FCD, 225 * sqrt(29), rel=1e-9);  # √(450² + 1125²); the old 1211.622 was a digit slip
+    same(c_Bx, -400); same(c_By, -1125); same(c_F, 562.5); same(c_MA, 11.25)
     assert abs(mom((0, 1.25), (c_Bx, c_By)) + mom((0, -10), (-50, 0))) < 1e-9          # handle ΣM_C (not used)
     # PQ10
     same(pp_T, 1.19); same(pp_Fy, -4.48); same(pp_Hy, 2.94); same(pp_Gy, -7.42); same(pp_Hx, -1.05)
@@ -213,7 +218,7 @@ def check():
 
 # ======================================================================= figures
 def fig_hoist():
-    f = Fig(-1950, 520, -1700, 330, W=440, maxH=360)
+    f = Fig(-1950, 520, -1700, 430, W=440, maxH=380)  # room above C for the 10° label
     G, A, C, B, D = h_G, h_A, h_C, h_B, h_D
     E = (D[0] - 1500, D[1])
     f.ground((E[0] - 150, D[1] - 120), (D[0] + 300, D[1] - 120))
@@ -288,7 +293,7 @@ def fig_l(fixed=False):
 
 
 def fig_portal():
-    f = Fig(-1.9, 3.2, -0.6, 5.5, maxH=320)
+    f = Fig(-1.9, 3.2, -1.0, 5.5, maxH=330)
     A, B, C, D, E, Fp = (0, 0), (2, 0), (2, 4.5), (0, 4.5), (0, 3), (2, 1.5)
     bars(f, [A, E, D, C, Fp, B], [E, Fp])
     f.pin(A).pin(B)
@@ -299,12 +304,12 @@ def fig_portal():
         f.text(p, l, dx=dx, dy=dy)
     f.dim((2.8, 4.5), (2.8, 1.5), "3 m", off=0, dx=12).dim((2.8, 1.5), (2.8, 0), "1.5 m", off=0, dx=16)
     f.dim((-1.6, 4.5), (-1.6, 3), "1.5 m", off=0, dx=-14).dim((-1.6, 3), (-1.6, 0), "3 m", off=0, dx=-8)
-    f.dim((0, 5.25), (2, 5.25), "2 m", off=0) if False else f.text((1.6, 5.0), "2 m wide", dx=40)
+    f.dim((0, -0.6), (2, -0.6), "2 m", off=0, dy=18)
     return f.svg("Portal: post AED (pinned at A), beam DC, post BFC (pinned at B), brace EF. 400 N/m acts horizontally on AED; 500 N acts down at mid-span of DC. Width 2 m.")
 
 
 def fig_cutter():
-    f = Fig(-22, 8, -5.5, 3.2, W=440, maxH=230)
+    f = Fig(-22, 8, -6.2, 3.2, W=440, maxH=240)
     A, B, C = (-20, 0), (0, 0), (1, 0)
     C2, D, E = (1, -3.5), (4, -3.5), (6, -3.5)
     bars(f, [A, B, C], [C2, D, E])
@@ -312,10 +317,10 @@ def fig_cutter():
     f.node(E)
     f.arrow((-20, -2.6), (-20, -0.1), "50 N", dx=-26)
     f.text(A, "A", dy=-14).text(B, "B", dy=-14).text(C, "C", dx=8, dy=-14).text(C2, "C", dy=14).text(D, "D", dy=14).text(E, "E", dx=10, dy=14)
-    f.dim((-20, 2.2), (0, 2.2), "20 cm", off=0).dim((0, 2.2), (1, 2.2), "1", off=0, dy=-2)
-    f.dim((1, -5.0), (4, -5.0), "3 cm", off=0, dy=18).dim((4, -5.0), (6, -5.0), "2 cm", off=0, dy=18)
+    f.dim((-20, 2.2), (0, 2.2), "20", off=0).dim((0, 2.2), (1, 2.2), "1", off=0, dy=-2)
+    f.dim((1, -5.4), (4, -5.4), "3", off=0, dy=18).dim((4, -5.4), (6, -5.4), "2", off=0, dy=18)
     f.text((-9, -3.5), "jaw CDE (drawn separately)", dx=0)
-    return f.svg("Lower half of the bolt cutter drawn as its two parts: handle ABC (pin B to the other handle, pin C to the jaw) and jaw CDE (pin D to the other jaw, bolt at E).")
+    return f.svg("Lower half of the bolt cutter drawn as its two parts: handle ABC (pin B to the other handle, pin C to the jaw) and jaw CDE (pin D to the other jaw, bolt at E). Dimensions in cm.")
 
 
 def fig_toggle():
@@ -350,12 +355,12 @@ def fig_collar():
     bars(f, [A, B, C])
     f.hinge(B).hinge(C).wall((C[0] + 0.2, C[1]), "right", h=40).line(C, (C[0] + 0.2, C[1]), "sup")
     f.arrow((1.25, 0.9), (1.25, 0.03), "750 N", dx=28)
-    f.arrow((M[0] - 0.45, M[1] + 0.78), M, "600 N", dx=-30)
+    f.arrow(M, (M[0] + 0.45, M[1] - 0.78), "600 N", dx=36, dy=12)  # drawn from the mid-point outward: same direction, clear of the dimensions
     f.text(A, "A", dx=-4, dy=-16).text(B, "B", dy=14).text(C, "C", dx=-4, dy=-14)
     f.dim((0, -0.6), (1.25, -0.6), "1.25 m", off=0, dy=18).dim((1.25, -0.6), (2.5, -0.6), "1.25 m", off=0, dy=18)
     f.dim(B, M, "1 m", off=24, dy=4).dim(M, C, "1 m", off=24, dy=4)
     f.angle(B, 0, 30, r=40, label="30°", lr=52).dash(B, (3.4, 0))
-    f.angle((0.7, -0.7), 90, 135, r=26, label="45°", lr=40, dx=4) if False else f.text((0.75, -0.75), "rod at 45°", dx=36, dy=10)
+    f.text((-0.8, 0.8), "rod at 45°", dy=-10)
     return f.svg("Bar AB (horizontal, 2.5 m) is fixed to a collar A that slides on a smooth rod at 45°. Bar BC rises at 30° to wall pin C; 600 N acts at right angles to BC at its mid-point.")
 
 
@@ -381,8 +386,8 @@ def fig_table_bmd():
     f.text((0, 0), "A", dy=14).text((1.6, 0), "B", dy=14)
     xs, V, M = t_VM()
     return diagram_pair(f.svg(""), xs, V, M, 1.6,
-                        "Table top: shear (up on the left face +) in N, moment (sagging +, above the axis) in N·m. V = 0 at 0.6875 m from B, where M = 70.9 N·m. (Axis labels read kN for V; here the units are N and N·m.)",
-                        vlabels=[(0, t_Ay, n(t_Ay, 2), 26, 14), (1.6, -t_E, n(-t_E, 2), -24, 0)],
+                        "Table top: shear (up on the left face +) in N, moment (sagging +, above the axis) in N·m. V = 0 at 0.6875 m from B, where M = 70.9 N·m.",
+                        vlabels=[(0, t_Ay, n(t_Ay, 2), 26, 14), (1.6, -t_E, n(-t_E, 2), -24, 16)], vu="N", mu="N·m",
                         mlabels=[(0.6, t_Ay * 0.6, n(t_Ay * 0.6, 2), -10, -8), (t_xmax, t_Mmax, n(t_Mmax, 1), 10, -8)])
 
 
@@ -399,7 +404,7 @@ def fig_clamp():
     for p, l, dx, dy in ((A, "A", -10, -10), (B, "B", 10, -10), (C, "C", 12, 2), (D, "D", -12, 4)):
         f.text(p, l, dx=dx, dy=dy)
     f.dim((-4, 1.4), (0, 1.4), "4 cm", off=0).dim((0, 1.4), (2, 1.4), "2 cm", off=0)
-    f.dim((4.2, 0), (4.2, -1.25), "1.25", off=0, dx=14).dim((4.2, -1.25), (4.2, -6.25), "5 cm", off=0, dx=14).dim((4.2, -6.25), (4.2, -11.25), "5 cm", off=0, dx=14)
+    f.dim((4.2, 0), (4.2, -1.25), "1.25 cm", off=0, dx=24).dim((4.2, -1.25), (4.2, -6.25), "5 cm", off=0, dx=14).dim((4.2, -6.25), (4.2, -11.25), "5 cm", off=0, dx=14)
     return f.svg("Toggle clamp (cm): top jaw (block at 4 cm left of pin A, handle pin B 2 cm right of A); handle BC down from B; link CD (2 across, 5 down) to the frame at D; 50 N squeezes the grips 11.25 cm below B.")
 
 
@@ -434,7 +439,7 @@ Q = [
         ["(a) Tipping", f"About to tip forward, the rear wheel E lifts (zero reaction) and the hoist pivots on D. With no hoist weight, stability needs E to be at least as far back as the engine's line of action:\nL_min = {n(h_L,1)} mm ≈ {n(h_L/1000,3)} m", ["FM5", "E2"]],
         ["(b) Boom GAC, ΣM_C = 0", f"W at 1600 mm: +1600 × {n(h_W,0)}\nCylinder (compression pushes A up-left along BA): −350 × F_AB sin {n(h_phi,3)}°\nF_AB = 1600 × {n(h_W,0)} / (350 × sin {n(h_phi,3)}°) = {n(h_F,1)} N (compression)", ["E2", "RB1"]],
         ["Pin C on the boom", f"ΣFx: Cx − F_AB cos {n(h_phi,3)}° = 0 → Cx = {n(h_Cx,1)} N\nΣFy: Cy + F_AB sin {n(h_phi,3)}° − W = 0 → Cy = {n(h_Cy,1)} N", ["E1"]],
-        ["(c) Cut the column just above D", f"Take everything above the cut as the free body: only W acts on it from outside, so the cut carries\nresultant force {n(h_W,0)} N up and moment M = {n(h_W,0)} × {n(h_L/1000,4)} = {n(h_M,1)} N·m.\nResolve along the column (10° from vertical): N = W cos 10° = {n(h_N,1)} N (compression), V = W sin 10° = {n(h_V,1)} N", ["FM6", "E1", "E2", "R1"]],
+        ["(c) Cut the column just above D", f"Take everything above the cut as the free body: only W acts on it from outside, so the cut carries\nresultant force {n(h_W,0)} N up and moment M = {n(h_W,0)} × {n(h_L/1000,4)} = {n(h_M,1)} N·m, clockwise on the upper part (W alone would turn it anticlockwise about D).\nResolve along the column (10° from vertical): N = W cos 10° = {n(h_N,1)} N (compression), V = W sin 10° = {n(h_V,1)} N", ["FM6", "E1", "E2", "R1"]],
         ["Back-substitute (column CBD)", f"Put the pin force at C and the cylinder force at B on the column: the force left at D is (0, {n(h_W,0)}) N and the moment about D is {n(h_M,1)} N·m, the same as the cut through the whole upper part ✓ (done with the drawn geometry, where ∠CAB = {n(h_phi_geo,2)}°)", ["E1", "E2"]],
      ],
      "ans": f"(a) L_min = {n(h_L,0)} mm; (b) F_AB = {n(h_F,0)} N (compression); (c) at D: N = {n(h_N,0)} N compression, V = {n(h_V,0)} N, M = {n(h_M,0)} N·m",
@@ -562,8 +567,8 @@ Q = [
         ["Bar BC, ΣM_C = 0", "BC receives (−Bx, −By) at B, which is (−2 cos 30°, −2 sin 30°) from C; the 600 N gives +600 × 1:\n−2 sin 30° Bx + 2 cos 30° By + 600 = 0", ["E2", "FM2"]],
         ["Solve the three linear equations", f"N_A = {n(p7_N,2)} N, Bx = {n(p7_Bx,2)} N, By = {n(p7_By,2)} N", []],
         ["Couple at A", f"M_A = 937.5 − 2.5 × ({n(p7_By,2)}) = {n(p7_MA,2)} N·m", ["E2"]],
-        ["Pin C", f"ΣFx on BC: −Bx + 600 sin 30° + Cx = 0 → Cx = {n(p7_Cx,2)} N\nΣFy on BC: −By − 600 cos 30° + Cy = 0 → Cy = {n(p7_Cy,2)} N\n|F_C| = {n(p7_FC,2)} N", ["E1", "R2"]],
-        ["Back-substitute (whole system ΣFx)", f"N_A cos 45° + 600 sin 30° + ... collar and C: {n(p7_N*cos(45),2)} + 300 − {n(p7_Cx,2)} = {n(p7_N*cos(45) + 300 - p7_Cx,6)} ✓", ["E1"]],
+        ["Pin C", f"ΣFx on BC: −Bx + 600 sin 30° + Cx = 0 → Cx = {n(p7_Cx,2)} N (negative: C pulls BC to the left)\nΣFy on BC: −By − 600 cos 30° + Cy = 0 → Cy = {n(p7_Cy,2)} N\n|F_C| = {n(p7_FC,2)} N", ["E1", "R2"]],
+        ["Back-substitute (whole system ΣFx)", f"N_A cos 45° + 600 sin 30° + Cx = {n(p7_N*cos(45),2)} + 300 + ({n(p7_Cx,2)}) = {n(p7_N*cos(45) + 300 + p7_Cx,6)} ✓", ["E1"]],
      ],
      "ans": f"N_A = {n(p7_N,1)} N, M_A = {n(p7_MA,1)} N·m; Cx = {n(p7_Cx,1)} N, Cy = {n(p7_Cy,1)} N, |F_C| = {n(p7_FC,1)} N",
      "check": "Matches the sheet (|N_A| = 3668.66 N, |M_A| = 5547.84 N·m, |Cx| = 2894.13 N, |Cy| = 1324.52 N, |F_C| = 3182.82 N)."},
@@ -581,7 +586,7 @@ Q = [
         ["(c) Leg ACE", f"Below C, only E's 206.25 N acts. The leg is at 36.87° to the horizontal, so along the leg: 206.25 × 0.6 = {n(t_NCE,2)} N (compression); across it: 206.25 × 0.8 = {n(t_VCE,0)} N.\nM_C = {n(t_VCE,0)} × 1.0 m = {n(t_MC,0)} N·m (largest moment).\nAbove C, A's force (400, −93.75) gives axial {n(t_NAC,2)} N compression (largest axial force).", ["FM6", "R1"]],
         ["(c) Leg DCB", f"Moment at C = {n(t_MCdcb,0)} N·m; axial {n(t_NDC,2)} N (DC) and {n(t_NCB,2)} N (CB), both compression.", ["FM6"]],
      ],
-     "ans": f"D = {n(t_D,2)} N, E = {n(t_E,2)} N; A: {n(abs(t_Axleg),0)} N horizontal, {n(t_Ay,2)} N vertical; C: {n(abs(t_Cx),0)} N, {n(abs(t_Cy),1)} N. Top: M_max = {n(t_Mmax,1)} N·m. Leg ACE: M_max = {n(t_MC,0)} N·m at C; axial {n(t_NAC,2)} N (AC) and {n(t_NCE,2)} N (CE), compression.",
+     "ans": f"D = {n(t_D,2)} N, E = {n(t_E,2)} N; A: {n(abs(t_Axleg),0)} N horizontal, {n(t_Ay,2)} N vertical; C: {n(abs(t_Cx),0)} N, {n(abs(t_Cy),1)} N. Top: M_max = {n(t_Mmax,1)} N·m. Leg ACE: M_max = {n(t_MC,0)} N·m at C; axial N_AC = {n(t_NAC,2)} N, N_CE = {n(t_NCE,2)} N (both compression).",
      "check": f"Reactions, pin forces and M_max = 165 match. Differences: the sheet prints the moment as 165 kNm (it is 165 N·m) and the largest axial force in ACE as 155 N; the solution scan gives 165 N, but 165 N is the shear across the leg below C (206.25 cos 36.87°), and the axial component there is {n(t_NCE,2)} N. Above C the axial force is {n(t_NAC,2)} N, the largest in ACE. The scan also writes Cy = 112.25 N in one line (112.5 N elsewhere)."},
 
     {"src": "Practice Q9", "title": "Toggle clamp",

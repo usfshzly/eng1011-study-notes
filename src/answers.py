@@ -40,6 +40,10 @@ def parts(ans):
             continue
         label = m.group(1).split(":")[-1].replace("|", "").strip(" =≈.")
         label = re.sub(r"^(inflexion at|V on ABC from)\s*", "", label) or label
+        if " " in label and "=" not in label:  # "EF compression" -> "EF", "axial N_AC" -> "N_AC"
+            sym = [t for t in label.split() if re.search(r"[A-Z_]", t)]
+            if len(sym) == 1:
+                label = sym[0]
         if not label or len(label) > 24 or label.endswith("from"):
             continue
         out.append([label, val(m.group(2)), m.group(3)])

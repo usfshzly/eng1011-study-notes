@@ -115,6 +115,9 @@ def cantilever(L, pts=(), udl=(), cpl=()):
 PAD, WD = 34, 340
 
 
+FALLBACK = []  # labels that could only be placed touching the curve (printed by the build)
+
+
 def beam_fig(L, caption, sup=(), loads=(), udl=(), cpl=(), names=(), dims=(), fixed=False, extra=None):
     """Beam drawn at exactly the x scale used by plot(): x = 0 at PAD px, x = L at WD − PAD px.
     sup: (x, 'pin'|'roller'); loads: (x, dir, label) dir 'down'|'up'|'right'; udl: (a, b, label);
@@ -149,7 +152,7 @@ def beam_fig(L, caption, sup=(), loads=(), udl=(), cpl=(), names=(), dims=(), fi
             f.text((x, -0.12 * L), lab, dx=6 * side, anchor=anc)
         else:
             f.arrow((x, 0), (x + 0.11 * L, 0), None)
-            f.text((x + 0.11 * L, 0), lab, dx=0, dy=27, anchor="end")
+            f.text((x + 0.11 * L, 0), lab, dx=0, dy=-24, anchor="end")  # above any load at x, ending at the arrowhead; the beam keeps the plot scale so there is no room to the right
     for x, cw, lab in cpl:
         busy = any(abs(px - x) < 1e-9 for px, _, _ in loads)
         if busy and x >= L:                        # a point load shares this x: label the couple off to the side
@@ -198,7 +201,7 @@ def plot(beam, which, unit, title, label_x=(), nd=1, H=150):
          f'<line class="aux" x1="{X(0):.1f}" y1="{mid:.1f}" x2="{X(beam.L):.1f}" y2="{mid:.1f}"/>',
          f'<polyline class="mem" fill="none" points="{" ".join(f"{X(x):.1f},{Y(v):.1f}" for x, v in zip(xs, vs))}"/>',
          f'<text x="6" y="15" text-anchor="start">{title} ({unit})</text>']
-    boxes = [(0, 0, _w(title) + 70, 20)]
+    boxes = [(0, 0, _w(title) + 70, 18)]  # the title's text ends at y ≈ 18
     P = [(X(x), Y(v)) for x, v in zip(xs, vs)]
     curve = []
     for (a, b), (c, d) in zip(P, P[1:]):
@@ -207,23 +210,27 @@ def plot(beam, which, unit, title, label_x=(), nd=1, H=150):
     curve += [(X(0) + i * 2, mid) for i in range(int((X(beam.L) - X(0)) / 2) + 1)]   # keep labels off the axis too
 
     def free(x0, y0, w):
-        return (all(x0 + w < a or x0 > c or y0 < b or y0 - 12 > d for a, b, c, d in boxes) and 2 < x0 and x0 + w < WD - 2
-                and 4 < y0 - 12 and y0 < H - 2
-                and not any(x0 - 1 < a < x0 + w + 1 and y0 - 12 < b < y0 + 2 for a, b in curve))
+        return (all(x0 + w < a or x0 > c or y0 < b or y0 - 14 > d for a, b, c, d in boxes) and 2 < x0 and x0 + w < WD - 2
+                and 0 <= y0 - 14 and y0 < H - 2
+                and not any(x0 - 1 < a < x0 + w + 1 and y0 - 14 < b < y0 + 2 for a, b in curve))
 
     def put(px, cands, txt, anchor):
         w = _w(txt)
         base = px - (w if anchor == "end" else w / 2 if anchor == "middle" else 0)
-        for sh, y in [(0, y) for y in cands] + [(sh, y) for sh in (-w / 2 - 4, w / 2 + 4, -w - 4, w + 4) for y in cands]:
+        # Move up or down before sideways, and never sideways by a full label width:
+        # a label pushed that far can land beside a different part of the diagram and read as its value.
+        more = cands + [c + d for c in cands[:2] for d in (-14, 14, -28, 28)]
+        for sh, y in [(0, y) for y in more] + [(sh, y) for sh in (-w / 2 - 4, w / 2 + 4) for y in more]:
             x0 = base + sh
             if free(x0, y, w):
                 px += sh
-                boxes.append((x0, y - 12, x0 + w, y))
+                boxes.append((x0, y - 14, x0 + w, y))
                 o.append(f'<text x="{px:.1f}" y="{y:.1f}" text-anchor="{anchor}">{txt}</text>')
                 return True
         for y in cands:                            # fall back: may touch the curve, never another label
-            if all(base + w < a or base > c or y < b or y - 12 > d for a, b, c, d in boxes):
-                boxes.append((base, y - 12, base + w, y))
+            if all(base + w < a or base > c or y < b or y - 14 > d for a, b, c, d in boxes):
+                FALLBACK.append(f"{title}: {txt}")
+                boxes.append((base, y - 14, base + w, y))
                 o.append(f'<text x="{px:.1f}" y="{y:.1f}" text-anchor="{anchor}">{txt}</text>')
                 return True
         return False

@@ -285,8 +285,8 @@ def fig_p7():
     f.pulley((4.4, 0.85), 0.15)
     f.line((4.55, 0.85), (5.6, 0.85))       # small pulley tied to tree
     f.rect((5.6, 0.0), (6.2, 2.0), "blk")
-    f.rect((8.2, 0.3), (9.2, 1.9), "blk")
-    f.text((8.7, 1.1), "truck").text((5.9, 2.0), "tree", dy=-10).text((7.2, 1.3), "C", dy=-12)
+    f.block((8.7, 1.1), 1.0, 1.6, "truck")  # block() widens to fit the word
+    f.text((5.9, 2.0), "tree", dy=-10).text((7.2, 1.3), "C", dy=-12)
     f.arrow((1.0, 0.0), (0.0, 0.0), None)
     f.text((0.0, 0.0), "F_f", dx=-6, dy=-12, anchor="end")
     return f.svg("Pulley B is tied to the log. The truck's cable runs from C round B, round the small pulley tied to the tree, and back to B: three rope segments pull the log.")

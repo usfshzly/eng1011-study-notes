@@ -156,9 +156,9 @@ def fig_p1():
     A, T = (0, 0), top
     f.line(A, T).line(T, end1).wall((0, 0), "bottom", h=40)
     for i in (1, 2, 3):
-        f.arrow((T[0] + i, T[1] + 1.1), (T[0] + i, T[1] + 0.06), "200 N" if i == 2 else None, dy=-30)
-    f.text((T[0] + 1, T[1] + 1.1), "200 N", dy=-12).text((T[0] + 3, T[1] + 1.1), "200 N", dy=-12)
-    f.arrow(end1, (end1[0] + 1.2 * cos(30), end1[1] - 1.2 * sin(30)), "400 N", dx=10, dy=20)
+        f.arrow((T[0] + i, T[1] + 1.1), (T[0] + i, T[1] + 0.06), None)
+    f.text((T[0] + 2, T[1] + 1.1), "200 N each", dy=-12)   # one label: three side by side would run together
+    f.arrow(end1, (end1[0] + 1.2 * cos(30), end1[1] - 1.2 * sin(30)), "400 N", dx=-26, dy=18)
     f.dash(end1, (end1[0] + 1.3, end1[1])).angle(end1, -30, 0, r=34, label="30°", lr=50, dx=6)
     f.dash(A, (1.3, 0)).angle(A, 0, 60, r=26, label="60°", lr=42)
     f.text(A, "A", dx=-12, dy=8)
@@ -195,7 +195,7 @@ def fig_p4():
     f.line((0.02, 0.075), (0.10, 0.075), "sup")
     f.spring((0.012, 0.03), (0.10, 0.03), coils=6)
     f.arrow((0.10, 0.075), (0.115, 0.075)).arrow((0.10, 0.03), (0.115, 0.03))
-    f.text((0.10, 0.075), "100 N", dx=10, dy=-14).text((0.10, 0.03), "150 N (spring)", dx=4, dy=16)
+    f.text((0.10, 0.075), "100 N", dx=10, dy=-14).text((0.056, 0.03), "150 N", dy=-14)
     f.arrow((-0.15, 0.06), (-0.15, 0.004), "F", dx=-12)
     f.text(A, "A", dx=-14, dy=-6).text((0.02, 0.075), "B", dx=-12, dy=-10)
     f.dim((-0.15, -0.035), (0, -0.035), "150 mm", off=0)
@@ -209,7 +209,7 @@ def fig_p5():
     f.line((1.5, 0.2), (2.6, 0.2), "aux")
     f.arrow((2 - 0.9, 0.2 + 0.9), (2, 0.2), "600 N", dx=-26, dy=-6)
     f.angle((2, 0.2), 90, 135, r=26, label="45°", lr=40, dy=-4)
-    f.arrow((5, -0.05), (5, -1.3), "100 N", dx=26, dy=10)
+    f.arrow((5, -0.05), (5, -1.3), "100 N", dx=-26, dy=-8)
     f.arrow((7, 1.3), (7, 0.08)).text((7, 1.3), "200 N", dy=-10)
     f.text((0, 0), "A", dx=-14, dy=-10).text((7, 0), "B", dx=14, dy=-12).text((5, 0), "D", dx=-10, dy=-12)
     f.dim((0, -1.5), (2, -1.5), "2 m", off=0).dim((2, -1.5), (5, -1.5), "3 m", off=0).dim((5, -1.5), (7, -1.5), "2 m", off=0)
@@ -236,14 +236,14 @@ def fig_p7():
     f.arrow((B7[0] - 0.35 * d7[0], B7[1] - 0.35 * d7[1]), B7, "F_B", dx=18, dy=-8)
     f.text(A, "A", dx=-12, dy=-12).text(B7, "B", dx=-14, dy=6)
     f.dash(A, (-0.6, 0)).angle(A, 150, 180, r=36, label="30°", lr=52)
-    f.dim(B7, A, "0.75 m", off=-22).dim(A, (1.5, 0), "1.5 m", off=-34)
+    f.dim(B7, A, "0.75 m", off=22).dim(A, (1.5, 0), "1.5 m", off=-34)
     return f.svg("Lever pinned at A. The 0.75 m arm to B is 30° above horizontal; B is pushed perpendicular to the arm. A triangular load rises to 80 N/m over 1.5 m, with a 90 N·m clockwise couple at the end.")
 
 
 def fig_p8():
     f = Fig(-0.6, 8.4, -1.4, 3.0, maxH=230)
     f.line((0, 0), (6, 0)).pin((0, 0))
-    f.arrow((2 + 5 / 13 * 2.2, 12 / 13 * 2.2), (2, 0.06), "26 kN", dx=34, dy=-6)
+    f.arrow((2 + 5 / 13 * 2.2, 12 / 13 * 2.2), (2, 0.06), "26 kN", dx=-32, dy=-4)
     f.slope((2.9, 1.6), -5, 12, "5", "12", dx=22, dy=6)
     f.arrow((6, 2.2), (6, 0.06), "F", dx=-12)
     f.line((6, 0), (7.6, 1.2), "sup").text((7.6, 1.2), "C", dx=12, dy=-4)

@@ -227,7 +227,7 @@ def F_p3():
 def F_p4a():
     f = beam_fig(20, "", sup=[(0, "pin"), (10, "roller")], loads=[(15, "down", "20 kN")], udl=[(0, 10, "6 kN/m")],
                  names=[(0, "A"), (10, "B")], dims=[0, 10, 15, 20])
-    return diagrams(f, p4a, f"A_y = {n(p4a_Ay,0)} kN, B_y = {n(p4a_By,0)} kN.", label_x=[2, 4, 6, 8], nd=0)
+    return diagrams(f, p4a, f"A_y = {n(p4a_Ay,0)} kN, B_y = {n(p4a_By,0)} kN.", label_x=[2, 4, 8], nd=0)  # x = 6 (12 kN·m) is too close to the zero crossing to label cleanly; it is in the Values step
 
 
 def F_p4b():

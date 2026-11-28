@@ -165,6 +165,8 @@ class Fig:
     def block(self, c, w, h, label=None):
         x, y = self.P(c)
         W, H = w * self.s, h * self.s
+        if label:
+            W = max(W, 7.9 * len(label) + 10)   # never narrower than its label (monospace, ~7.9 px a character)
         self.add(f'<rect class="blk" x="{_f(x-W/2)}" y="{_f(y-H/2)}" width="{_f(W)}" height="{_f(H)}"/>')
         if label:
             self.add(self._t(x, y + 4, label))
@@ -266,7 +268,7 @@ class Fig:
                 f"{body}</svg><figcaption>{caption}</figcaption></figure>")
 
 
-def diagram_pair(beam_fig_html, xs, V, M, L, caption, vlabels=None, mlabels=None, W=340):
+def diagram_pair(beam_fig_html, xs, V, M, L, caption, vlabels=None, mlabels=None, W=340, vu="kN", mu="kN·m"):
     """Shear force and bending moment diagrams aligned under a beam drawn with the same x scale.
 
     xs: list of x stations (m); V, M: values at those stations (jumps given as repeated x).
@@ -276,9 +278,9 @@ def diagram_pair(beam_fig_html, xs, V, M, L, caption, vlabels=None, mlabels=None
         vmax = max(abs(v) for v in vals) or 1
         pad = 34
         s = (W - 2 * pad) / L
-        H = 130
-        mid = H / 2
-        k = (H / 2 - 20) / vmax
+        H = 150
+        mid = H / 2 + 5                       # leaves room above the peak for its label, clear of the title
+        k = (H / 2 - 30) / vmax
         X = lambda x: pad + x * s
         Y = lambda v: mid - v * k
         pts = [(X(xs[0]), mid)] + [(X(x), Y(v)) for x, v in zip(xs, vals)] + [(X(xs[-1]), mid)]
@@ -291,5 +293,5 @@ def diagram_pair(beam_fig_html, xs, V, M, L, caption, vlabels=None, mlabels=None
         return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{name}">' + "".join(o) + "</svg>"
     return (beam_fig_html.replace("</figure>", "")
             .replace("<figcaption>", "<figcaption hidden>") +
-            plot(V, "kN", vlabels, "Shear force V") + plot(M, "kN·m", mlabels, "Bending moment M") +
+            plot(V, vu, vlabels, "Shear force V") + plot(M, mu, mlabels, "Bending moment M") +
             f"<figcaption>{caption}</figcaption></figure>")

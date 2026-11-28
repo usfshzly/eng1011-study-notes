@@ -330,7 +330,7 @@ def fig_p4(caption=None):
     f.hinge(C).hinge(B).hinge(A).hinge(D)
     f.wall((0.3, -1.5), "right", h=140)
     f.line(A, (0.3, 0), "sup").line(D, (0.3, -3), "sup")
-    f.line(C, (-10, -1.0), "sup").block((-10, -1.6), 1.4, 1.1, "500 kg")
+    f.line(C, (-10, -1.0), "sup").block((-10, -1.6), 2.1, 1.1, "500 kg")  # wide enough for its label
     f.text(C, "C", dx=-4, dy=-14).text(B, "B", dy=-14).text(A, "A", dx=-4, dy=-14).text(D, "D", dx=-12, dy=8)
     f.dim((-10, 0.9), (-4, 0.9), "6 m", off=0).dim((-4, 0.9), (0, 0.9), "4 m", off=0)
     f.dim((1.2, 0), (1.2, -3), "3 m", off=0, dx=6)

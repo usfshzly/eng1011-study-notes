@@ -14,7 +14,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 ap = argparse.ArgumentParser()
 # Weeks that are finished and verified. Add a week here once its wN.py is done.
-PUBLISH = "2,3,4,5,6,7,8,9,10"
+PUBLISH = "2,3,4,5,6,7,8,9,10,11"
 ap.add_argument("--weeks", default=PUBLISH, help="comma list, e.g. 3,4 (default: PUBLISH)")
 ap.add_argument("--out", default=os.path.join(ROOT, "eng1011-study.html"))
 args = ap.parse_args()
@@ -119,6 +119,12 @@ Q[:] = unmark(Q)
 F[:] = unmark(F)
 assert "\ue000" not in json.dumps([Q, F]), "unbracketed exact form"
 assert not re.search(r'="[^"]*[√π]', json.dumps(Q, ensure_ascii=False)), "exact form inside an SVG attribute"
+try:
+    import B_helpers
+    if B_helpers.FALLBACK:
+        print(f"  {len(B_helpers.FALLBACK)} diagram labels touch their curve:", "; ".join(B_helpers.FALLBACK))
+except ImportError:
+    pass
 # Answer boxes for practice questions: the numbers the reader's typed answers are checked against.
 import answers
 for q in Q:

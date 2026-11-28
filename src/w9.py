@@ -241,7 +241,7 @@ def fig_p3():
     return fig_I(parts, [((-100, 200), (100, 200), "200", 12, 0, 0), ((-150, 200), (-100, 200), "50", 12, -4, 0),
                          ((-150, 0), (-150, 200), "200", 12, -14, 0), ((150, 0), (150, 40), "40", -10, 14, 0)],
                  "U-section: two 50 × 200 legs with a 200 × 40 base between them (mm).",
-                 yline=p3[2], ylab=f"y_c = {n(p3[2],1)}", xr=(-230, 230))
+                 yline=p3[2], ylab=f"y_c = {n(p3[2],1)}", xr=(-230, 330))  # room right of the flange for the label
 
 
 def fig_p4():
@@ -275,12 +275,12 @@ def beam_p6():
 
 
 def fig_p7():
-    f = Fig(0, 6.6, -0.9, 1.4, maxH=150)
+    f = Fig(0, 7.9, -0.9, 1.4, maxH=150)
     f.wall((0, 0), "left", h=40).line((0, 0), (6, 0))
     f.udl((0, 0), (3, 0), 0.6, None)
     f.text((1.5, 0.6), "30 kN/m", dy=-14)
     f.moment((6, 0), "M_D", ccw=True, dx=22, dy=-24)
-    f.arrow((6, 0), (6.55, 0), None).text((6.5, 0), "15 kN", dx=4, dy=16)
+    f.arrow((6, 0), (7.0, 0), None).text((7.0, 0), "15 kN", dx=4, dy=4, anchor="start")  # long enough to show past the couple
     f.text((0, 0), "A", dx=10, dy=-24).text((3, 0), "C", dx=8, dy=-12).text((6, 0), "D", dx=-6, dy=16)
     f.dim((0, -0.6), (3, -0.6), "3 m", off=0, dy=10).dim((3, -0.6), (6, -0.6), "3 m", off=0, dy=10)
     return f.svg("Cantilever fixed at A, 6 m long: 30 kN/m over the 3 m next to the wall, axial 15 kN and couple M_D at the tip D.")
@@ -356,7 +356,7 @@ Q = [
         ["(b) Pick from the table", f"Sections with I_x ≥ {n(w3_Ireq,2)}: {sls_rows}.\nLightest: {w3_sls[0]} SHS at {w3_sls[1]} kg/m.", []],
         ["(c) Governing case", f"SLS needs the heavier section, so deflection governs. Choose {w3_sls[0]} SHS (it also passes ULS: Z = {w3_sls[3]} > {n(w3_Zreq,1)})." , []],
         ["(d) Self-weight span", f"w = 45.0 kg/m × 9.8 = {n(w3_wsw*1000,0)} N/m = {n(w3_wsw,3)} N/mm\n5wL⁴/(384EI) = L/250  →  L³ = 384EI / (5 × 250 × w)\nL = (384 × 200 000 × 56.2×10⁶ / (1250 × {n(w3_wsw,3)}))^(1/3) = {n(w3_Lmax*1000,0)} mm", ["Y1", "BD2", "W1"]],
-        ["Sanity check", "A 250 mm deep section spanning about 23 m under self-weight is a span/depth ratio near 90, long but plausible for a light hollow section with no imposed load.", []],
+        ["Sanity check", f"A 250 mm deep section spanning about {round(w3_Lmax)} m under self-weight is a span/depth ratio near {round(w3_Lmax * 1000 / 250, -1):.0f}, long but plausible for a light hollow section with no imposed load.", []],
      ],
      "ans": f"(a) {w3_uls[0]} SHS; (b) {w3_sls[0]} SHS; (c) SLS governs, use {w3_sls[0]} SHS; (d) L_max ≈ {n(w3_Lmax,1)} m",
      "check": "No printed answer in the unit files. Grade C350 is taken as f_y = 350 MPa and g = 9.8 m/s² for the self-weight in (d)."},
