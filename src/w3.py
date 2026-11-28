@@ -279,10 +279,10 @@ Q = [
         ["(a) ΣM about A", f"3B_y − 30(3) − 200 − 30(6) = 0\n3B_y = 470   →   B_y = {n(q1_By,2)} N", ["E2", "RB1"]],
         ["(a) ΣFy", f"A_y + B_y − 40 − 30 − 30 = 0   →   A_y = {n(q1_Ay,2)} N", ["E1"]],
         ["(b) Same equations, flipped symbols", f"With Aₓ assumed left and B_y assumed down, each of those terms changes sign in the equations:\n−Aₓ + 40 = 0 → Aₓ = +40 N\n−3B_y − 470 = 0 → B_y = −{n(q1_By,2)} N\nA_y − B_y − 100 = 0 → A_y = {n(q1_Ay,2)} N", ["E1", "E2"]],
-        ["Comment on signs", "A negative answer means the force acts opposite to the direction assumed on the FBD; the magnitude does not change. In both cases the real forces are: Aₓ = 40 N to the left, A_y = 56.67 N downward, B_y = 156.67 N upward. In (b) Aₓ comes out positive because it was assumed in its true direction, and B_y comes out negative because it was assumed down.", []],
+        ["Comment on signs", "A negative answer means the force acts opposite to the direction assumed on the FBD; the magnitude does not change. In both cases the real forces are: Aₓ = 40 N to the left, A_y = 170/3 N downward, B_y = 156.67 N upward. In (b) Aₓ comes out positive because it was assumed in its true direction, and B_y comes out negative because it was assumed down.", []],
         ["Check with an unused equation", f"ΣM about the free end (x = 6): −A_y(6) + 40(6) + 30(3) − 200 − B_y(3)\n= {n(-q1_Ay*6,2)} + 240 + 90 − 200 − {n(3*q1_By,2)} = 0 ✓", ["E2", "RB1"]],
      ],
-     "ans": f"(a) Aₓ = {n(q1_Ax,0)} N, A_y = {n(q1_Ay,2)} N, B_y = {n(q1_By,2)} N.  (b) Aₓ = +40 N, A_y = {n(q1_Ay,2)} N, B_y = −{n(q1_By,2)} N. Real directions in both: 40 N left, 56.67 N down at A; 156.67 N up at B.",
+     "ans": f"(a) Aₓ = {n(q1_Ax,0)} N, A_y = {n(q1_Ay,2)} N, B_y = {n(q1_By,2)} N.  (b) Aₓ = +40 N, A_y = {n(q1_Ay,2)} N, B_y = −{n(q1_By,2)} N. Real directions in both: 40 N left, 170/3 N down at A; 470/3 N up at B.",
      "check": "There are no workshop solution slides for Week 3, so this is checked by substitution only (moment about the free end balances)."},
 
     {"src": "Workshop Q2", "title": "Where to put a movable load",
@@ -305,7 +305,7 @@ Q = [
      "steps": [
         ["Objective and constraints", "Find w_max such that |N_A| ≤ 4 kN and |B| ≤ 8 kN.", []],
         ["Model and assumptions", "Rigid, weightless beam; frictionless roller, so N_A is perpendicular to the arm (30° from vertical, pushing up-right); pin B gives Bₓ and B_y. Replace the UDL by its resultant 4w at 2 m from the bend.", ["RB3", "RB2"]],
-        ["Coordinates (bend at the origin)", f"A = (−3 cos 30°, 3 sin 30°) = ({n(A3[0],3)}, {n(A3[1],2)}) m;  B = (4, 0)\nN_A direction (sin 30°, cos 30°) = (0.5, 0.866)", ["R1"]],
+        ["Coordinates (bend at the origin)", f"A = (−3 cos 30°, 3 sin 30°) = ({n(A3[0],3)}, {n(A3[1],2)}) m;  B = (4, 0)\nN_A direction (sin 30°, cos 30°) = (1/2, √3/2)", ["R1"]],
         ["ΣM about B", f"Moment of N_A: ({n(A3[0]-4,3)})(0.866N_A) − (1.5)(0.5N_A) = {n(mom_NA,3)} N_A\nMoment of 4w at x = 2: (2 − 4)(−4w) = 8w\n{n(mom_NA,3)} N_A + 8w = 0   →   N_A = {n(q3_NA,4)} w", ["E2", "RB1"]],
         ["Pin forces", f"ΣFx: Bₓ + 0.5N_A = 0   →   Bₓ = {n(q3_Bx,4)} w\nΣFy: B_y + 0.866N_A − 4w = 0   →   B_y = {n(q3_By,4)} w\n|B| = √(Bₓ² + B_y²) = {n(q3_B,4)} w", ["E1", "R2"]],
         ["Apply the limits", f"Roller: {n(q3_NA,4)} w ≤ 4000   →   w ≤ {n(q3_wA*1000,0)} N/m\nPin: {n(q3_B,4)} w ≤ 8000   →   w ≤ {n(q3_wB*1000,0)} N/m\nThe smaller one governs.", []],

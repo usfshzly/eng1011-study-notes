@@ -387,7 +387,7 @@ Q = [
         ["Joint B, y", f"−P sin 75° − F_AB − F_BC sin 45° = 0   →   F_AB = {n(p7_AB,2)} kN (C)", ["E1"]],
         ["Joint C, x", f"−F_BC cos 45° − F_AC = 0   →   F_AC = {n(p7_AC,2)} kN (T)", ["E1"]],
         ["AB (Le = 2 m, d = 26 mm)", f"P_cr = π² × 200 000 × (π × 13⁴/4) / 2000² = {n(p7_PAB,2)} kN;  P_y = {n(p7_yAB,1)} kN\nFOS = {n(p7_PAB,2)} / {n(-p7_AB,2)} = {n(p7_FAB,2)}", ["B1", "AX3"]],
-        ["BC (Le = 2.828 m, d = 24 mm)", f"P_cr = π² × 200 000 × (π × 12⁴/4) / 2828² = {n(p7_PBC,2)} kN;  P_y = {n(p7_yBC,1)} kN\nFOS = {n(p7_PBC,2)} / {n(-p7_BC,3)} = {n(p7_FBC,2)}", ["B1", "AX3"]],
+        ["BC (Le = 2√2 m, d = 24 mm)", f"P_cr = π² × 200 000 × (π × 12⁴/4) / (2000√2)² = {n(p7_PBC,2)} kN;  P_y = {n(p7_yBC,1)} kN\nFOS = {n(p7_PBC,2)} / {n(-p7_BC,3)} = {n(p7_FBC,2)}", ["B1", "AX3"]],
         ["Governing", "The smallest FOS governs: BC buckles first. AC is in tension and is far from yield.", []],
      ],
      "ans": f"FOS ≈ {n(p7_FBC,2)} (member BC buckles first)",

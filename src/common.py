@@ -66,7 +66,7 @@ def exact(v):
                 A, q = A // gcd, q // gcd
                 if r == 1 and not k and _primes(q) <= {2, 5}:
                     return None  # a decimal that ends (493.75): keep it as a decimal
-                if q > (4 if k else 12 if r > 1 else 30) or len(str(abs(A))) + len(str(q)) * (q > 1) > 6:
+                if q > (4 if k else 12 if r > 1 else 60) or len(str(abs(A))) + len(str(q)) * (q > 1) > 6:
                     return None  # an exact form longer than the decimal is no help
                 num = ("−" if A < 0 else "") + (str(abs(A)) if abs(A) != 1 or (r == 1 and not k) else "")
                 num += (f"√{r}" if r > 1 else "") + ("π" if k else "")
@@ -81,6 +81,13 @@ def n(v, d=2):
         e = exact(v)
         if e:
             return f"\ue000{e}\ue001"  # marked so the build can bracket it next to other symbols
+    if abs(v) < 1e-9:
+        v = 0.0
+    if EXACT:
+        for k in range(0, 7):  # a decimal that ends: print all of it, no trailing zeros (123.00 -> 123)
+            if abs(v - round(v, k)) < 1e-9:
+                d = k
+                break
     s = f"{v:,.{d}f}".replace(",", " ")
     return s.replace("-", "−")
 

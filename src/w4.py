@@ -454,7 +454,7 @@ Q = [
         ["EF from ΣM about C (4, 0)", f"F_EF acts at E toward F, direction (−cos 30°, sin 30°); r = (0.5, {n(r3/2,3)}).\nMoment = 0.5(0.5F_EF) + {n(r3/2,3)}({n(cos(30),3)}F_EF) = 1.0F_EF\nF_EF + 30(2) = 0 → F_EF = {n(s9['FE'],0)} kN (C)", ["E2", "RB1"]],
         ["BC from ΣM about F", f"−√3·F_BC + D_y(3) − 30(1) = 0 → F_BC = 60/√3 = {n(s9['BC'],4)} kN (T)", ["E2", "RB1"]],
         ["CF from ΣFy", f"F_CF sin 60° + F_EF sin 30° + 30 − 30 = 0 → F_CF = {n(s9['CF'],4)} kN (T)", ["E1"]],
-        ["Check with ΣFx (not used)", f"−F_BC − F_CF cos 60° − F_EF cos 30° = −34.64 − 17.32 + 51.96 = 0 ✓", ["E1"]],
+        ["Check with ΣFx (not used)", f"−F_BC − F_CF cos 60° − F_EF cos 30° = −20√3 − 10√3 + 30√3 = 0 ✓", ["E1"]],
      ],
      "ans": f"EF {tc(s9['FE'],0)}, BC {tc(s9['BC'],4)}, CF {tc(s9['CF'],4)}",
      "check": "Matches the sheet."},

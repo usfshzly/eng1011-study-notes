@@ -574,7 +574,7 @@ Q = [
         ["FBDs", "Both members are loaded between their pins, so neither is a two-force member. Unknowns Ax, Ay, Cx, Cy and the pin force at B. Coordinates from the arch centre; CCW positive.", ["FM2"]],
         ["Whole arch, ΣM_A = 0", f"3 Cy − 2 × 0.5 − 1.5 × 1 = 0   →   Cy = {n(q5_Cy,4)} kN", ["E2"]],
         ["Whole arch, ΣFy = 0", f"Ay = 2 − {n(q5_Cy,4)} = {n(q5_Ay,4)} kN", ["E1"]],
-        ["Member BC, ΣM_B = 0", f"C is (1.5, −1.5) from B: 1.5 Cy + 1.5 Cx\n1.5 kN acts at (1.118, −0.5) from B: −(−0.5)(1.5) = +0.75\n1.5 × {n(q5_Cy,4)} + 1.5 Cx + 0.75 = 0   →   Cx = {n(q5_Cx,4)} kN", ["E2", "RB1"]],
+        ["Member BC, ΣM_B = 0", f"C is (1.5, −1.5) from B: 1.5 Cy + 1.5 Cx\n1.5 kN acts at (√5/2, −0.5) from B: −(−0.5)(1.5) = +0.75\n1.5 × {n(q5_Cy,4)} + 1.5 Cx + 0.75 = 0   →   Cx = {n(q5_Cx,4)} kN", ["E2", "RB1"]],
         ["Whole arch, ΣFx = 0", f"Ax + Cx + 1.5 = 0   →   Ax = {n(q5_Ax,4)} kN", ["E1"]],
         ["Back-substitute (member AB, ΣM_B)", f"Pin B on AB = ({n(-q5_Bx,4)}, {n(-q5_By,4)}) kN acts at B itself. A and the 2 kN load about B: {n(mom(rel(q5_A,q5_B),(q5_Ax,q5_Ay)) + mom(rel(q5_P1,q5_B),q5_F1),6)} ✓", ["E2"]],
      ],

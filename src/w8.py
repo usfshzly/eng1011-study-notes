@@ -276,7 +276,7 @@ def tbl(b, nd=1):
 
 Q = [
     {"src": "Workshop Q1", "title": "SFD, BMD and internal forces of a loaded beam",
-     "text": "Beam ABCD is pinned at A and on a roller at D. AB = 3 m, BC = 4 m, CD = 2 m. Loads: 40 kN down at B, 10 kN down at C, 15 kN/m UDL from B to D, and 25 kN pulling horizontally to the right at D. The sheet gives A_y = 58.89 kN and D_y = 81.11 kN.\n(a) Draw the SFD and BMD to scale with all local maxima and minima, and sketch the deflected shape.\n(b) Find the shear, axial force and bending moment 6 m right of A.\n(c) Write V(x) and M(x) for region BC (3 < x < 7 m) and use them to check (a) and (b).",
+     "text": "Beam ABCD is pinned at A and on a roller at D. AB = 3 m, BC = 4 m, CD = 2 m. Loads: 40 kN down at B, 10 kN down at C, 15 kN/m UDL from B to D, and 25 kN pulling horizontally to the right at D. The sheet gives A_y = 530/9 kN and D_y = 730/9 kN.\n(a) Draw the SFD and BMD to scale with all local maxima and minima, and sketch the deflected shape.\n(b) Find the shear, axial force and bending moment 6 m right of A.\n(c) Write V(x) and M(x) for region BC (3 < x < 7 m) and use them to check (a) and (b).",
      "fig": F_wq1(),
      "steps": [
         ["Reactions (check the given values)", f"ΣM_D = 0: 9A_y − 40 × 6 − 10 × 2 − 15 × 6 × 3 = 0   →   A_y = {n(wq1_Ay,2)} kN\nΣFy: D_y = 40 + 10 + 90 − {n(wq1_Ay,2)} = {n(wq1_Dy,2)} kN\nΣFx: A_x = 25 kN to the left", ["E1", "E2"]],
@@ -347,9 +347,9 @@ Q = [
      "text": "A concrete stair ABCDE: AB rises 2 m at 30°, BC is a 1.5 m flat, CD rises 2 m at 30°, DE is a 1.5 m landing cantilevered past the roller at D. A is a pin. The dead load is 6 kN per metre of stair length. Find the bending moments at A, B, C, D and E and the shear force diagram for ABC.",
      "fig": F_p3(),
      "steps": [
-        ["Loads per segment", "Sloping lengths 2/sin 30° = 4 m → 24 kN each; flats 1.5 m → 9 kN each. Horizontal runs: 3.464, 1.5, 3.464, 1.5 m.", ["W1"]],
-        ["Reactions", f"ΣM_A: 8.428 D_y = 24 × 1.732 + 9 × 4.214 + 24 × 6.696 + 9 × 9.178   →   D_y = {n(p3_Dy,2)} kN\nΣFy: A_y = 66 − {n(p3_Dy,2)} = {n(p3_Ay,2)} kN (A_x = 0)", ["E1", "E2"]],
-        ["Moments", f"M_A = 0\nM_B = {n(p3_Ay,2)} × 3.464 − 24 × 1.732 = {n(p3_M[1],1)} kN·m\nM_C = {n(p3_Ay,2)} × 4.964 − 24 × 3.232 − 9 × 0.75 = {n(p3_M[2],1)} kN·m\nM_D = −9 × 0.75 = {n(p3_M[3],2)} kN·m;  M_E = 0", ["E2"]],
+        ["Loads per segment", "Sloping lengths 2/sin 30° = 4 m → 24 kN each; flats 1.5 m → 9 kN each. Horizontal runs: 2√3, 1.5, 2√3, 1.5 m.", ["W1"]],
+        ["Reactions", f"ΣM_A: (4√3 + 1.5) D_y = 24√3 + 9(2√3 + 0.75) + 24(3√3 + 1.5) + 9(4√3 + 2.25)   →   D_y = {n(p3_Dy,2)} kN\nΣFy: A_y = 66 − {n(p3_Dy,2)} = {n(p3_Ay,2)} kN (A_x = 0)", ["E1", "E2"]],
+        ["Moments", f"M_A = 0\nM_B = {n(p3_Ay,2)} × 2√3 − 24√3 = {n(p3_M[1],1)} kN·m\nM_C = {n(p3_Ay,2)} × (2√3 + 1.5) − 24(√3 + 1.5) − 9 × 0.75 = {n(p3_M[2],1)} kN·m\nM_D = −9 × 0.75 = {n(p3_M[3],2)} kN·m;  M_E = 0", ["E2"]],
         ["Shear along ABC (vertical, against horizontal distance)", f"A: {n(p3_Ay,1)};  B: {n(p3.V(p3_x[1]),1)};  C: {n(p3.V(p3_x[2]),1)} kN\nZero shear at x = {n(p3.zeros_V()[0],2)} m on BC (peak moment {n(p3.M(p3.zeros_V()[0]),1)} kN·m)", ["V1", "BM1"]],
         ["Check with E (not used)", f"Moment at E from the left side = {n(p3_M[4],6)} ✓", ["E2"]],
      ],

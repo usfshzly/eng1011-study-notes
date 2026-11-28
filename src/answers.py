@@ -6,7 +6,7 @@ Questions whose answer has no clean numbers (sketches, words, formulas) get no a
 import re
 
 SUP = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-")
-EXACT = r"[−-]?(?:\d*√\d+|\d*π)(?:/\d+)?|[−-]?\d+/\d+(?![\d.])"  # 3√2, 225π/4, 490/3
+EXACT = r"\d+ \+ \d*√\d+(?:/\d+)?|[−-]?(?:\d*√\d+|\d*π)(?:/\d+)?|[−-]?\d+/\d+(?![\d.])"  # 3√2, 225π/4, 490/3
 NUM = EXACT + r"|[−-]?\d+(?:[    ]\d{3})*(?:\.\d+)?(?:×10[⁻⁰-⁹]+)?"
 UNIT = r"(?:kN·m|N·m|kN/m|N/m|MPa|GPa|mm⁴|mm²|mm|kN|kg|N|m|μN|°|%)?"
 SKIP = re.compile(r"√\(|\(√|tan⁻¹|\[|\ba/b\b|M = \d+, \d")  # symbolic answers or lists
@@ -15,6 +15,8 @@ NONE = {(4, "Practice Q1"), (5, "Practice Q4"), (8, "Practice Q4b")}
 
 
 def val(s):
+    if " + " in s:  # 2400 + 600√3
+        return sum(val(t) for t in s.split(" + "))
     m = re.fullmatch(r"([−-]?)(\d*)(?:√(\d+))?(π?)(?:/(\d+))?", s.strip())
     if m and (m[3] or m[4] or m[5]):
         v = float(m[2] or 1) * (float(m[3]) ** 0.5 if m[3] else 1) * (3.141592653589793 if m[4] else 1) / float(m[5] or 1)
