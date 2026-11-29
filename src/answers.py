@@ -11,7 +11,7 @@ NUM = EXACT + r"|[−-]?\d+(?:[    ]\d{3})*(?:\.\d+)?(?:×10[⁻⁰-⁹]+)?"
 UNIT = r"(?:kN·m|N·m|kN/m|N/m|MPa|GPa|mm⁴|mm²|mm|kN|kg|N|m|μN|°|%)?"
 SKIP = re.compile(r"√\(|\(√|tan⁻¹|\[|\ba/b\b|M = \d+, \d")  # symbolic answers or lists
 # Answers that parse but are really words, prices or lists: no boxes for these.
-NONE = {(4, "Practice Q1"), (5, "Practice Q4"), (8, "Practice Q4b")}
+NONE = {(4, "Practice Q1"), (4, "Practice Extra Q1"), (4, "Practice Extra Q7"), (5, "Practice Q4"), (8, "Practice Q4b")}
 
 
 def val(s):

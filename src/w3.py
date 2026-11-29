@@ -88,6 +88,7 @@ p9_MA = -(200 * 1 + 2 * P9b[1] + 3 * P9c[1] - W9 * 1.5)
 
 
 def check():
+    w3x.check()
     # Workshop Q1 (no workshop solution slides; checked by substitution)
     same(q1_Ax, -40, what="W3 WQ1 Ax"); same(q1_By, 156.6667, rel=1e-6, what="By"); same(q1_Ay, -56.6667, rel=1e-6, what="Ay")
     assert abs(q1_Ay * (-6) + 40 * 6 + 30 * 3 - 200 + q1_By * (-3)) < 1e-9          # ΣM about the free end
@@ -426,3 +427,6 @@ Q = [
      "ans": f"Aₓ = {n(abs(p9_Ax),0)} N (left), A_y = {n(p9_Ay,4)} N (up), M_A = {n(p9_MA,1)} N·m counter-clockwise",
      "check": "Matches the sheet."},
 ]
+
+import w3x  # extra practice sheet
+Q += w3x.Q

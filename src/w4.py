@@ -106,6 +106,7 @@ s10, _, _ = truss(N10, M10, [("F", "Fy", Y), ("A", "Ax", X), ("A", "Ay", Y)],
 
 
 def check():
+    w4x.check()
     # Workshop Q1 (reactions given on the sheet) and Practice Q2 (sheet answers)
     same(s1["Ay"], 2.25, what="WQ1 Ay"); same(s1["Cx"], 4.5, what="Cx"); same(s1["Cy"], -2.25, what="Cy")
     same(s1["AD"], -3.1820, rel=2e-5, what="AD"); same(s1["AB"], 2.25, what="AB"); assert abs(s1["BD"]) < 1e-9
@@ -475,3 +476,6 @@ Q = [
      "ans": f"GH {tc(s10['GH'],4)}, ED {tc(s10['ED'],0)}, EH {tc(s10['EH'],4)}",
      "check": "Matches the sheet."},
 ]
+
+import w4x  # extra practice sheet
+Q += w4x.Q

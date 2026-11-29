@@ -37,6 +37,7 @@ src/answers.py        reads the numbers out of each practice answer for the "Try
                       add a question to NONE if its answer is words, not numbers
 src/formulas_extra.py formulas shared from Week 3 on (moments, distributed loads, supports)
 src/wN.py             one module per week: new formulas F, questions Q, and check()
+src/w3x.py, w4x.py  extra practice sheets for Weeks 3 and 4, with step explanations beside each step
 src/svg.py            small SVG drawing helpers (members, forces, supports, springs, pulleys, dimensions)
 src/common.py         g = 9.8, trig in degrees, a small linear solver, number formatting
 src/B_helpers.py      shear force and bending moment diagram helper (Weeks 8–9)
