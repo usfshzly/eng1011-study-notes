@@ -81,6 +81,15 @@ try:
             s[2][:] = [r for r in s[2] if r in ids]
 except ImportError:
     N, H = {}, {}
+# Videos (src/videos.py) go in the matching explanation section, as a fifth item.
+import videos
+for (n, head), vids in videos.VIDEOS.items():
+    at = [i for i, s in enumerate(N.get(n, {}).get("sections", [])) if s[0] == head]
+    assert len(at) == 1, f"videos week {n}: no section called {head!r}"
+    for vid, title, channel, start in vids:
+        assert re.fullmatch(r"[\w-]{11}", vid) and title and channel and start >= 0, f"videos week {n}: {vid!r}"
+    sec = N[n]["sections"]
+    sec[at[0]] = [*sec[at[0]][:4], vids]
 # Plain-English explanation for each step (src/explain.py), one per step, shown above the working.
 import explain
 for q in Q:
