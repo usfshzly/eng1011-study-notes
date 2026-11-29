@@ -121,8 +121,8 @@ def fig_wq1():
     f.arrow((0, 1.4), (0, 0.08), "40 N", dx=24, dy=-12)
     f.arrow((3, 1.4), (3, 0.08), "30 N", dx=24, dy=-12)
     f.moment((6, 0), "200 N·m", ccw=False, dx=-6, dy=-26)
-    f.arrow((6, 0), (7.2, -0.9), "50 N", dx=30, dy=4)
-    f.slope((6.35, -0.25), 4, -3, "4", "3", dx=8, dy=18)
+    f.arrow((6, 0), (7.2, -0.9), "50 N", dx=34, dy=-8)
+    f.slope((6.35, -0.25), 4, -3, "4", "3", dx=2, dy=28)
     f.text((0, 0), "A", dx=-14, dy=-10).text((3, 0), "B", dx=14, dy=-12)
     f.dim((0, -1.0), (3, -1.0), "3 m", off=0).dim((3, -1.0), (6, -1.0), "3 m", off=0)
     return f.svg("Beam with a pin at A, roller at B, a 200 N·m clockwise couple and a 50 N pull (4 across, 3 down) at the free end.")
@@ -158,7 +158,7 @@ def fig_p1():
     for i in (1, 2, 3):
         f.arrow((T[0] + i, T[1] + 1.1), (T[0] + i, T[1] + 0.06), None)
     f.text((T[0] + 2, T[1] + 1.1), "200 N each", dy=-12)   # one label: three side by side would run together
-    f.arrow(end1, (end1[0] + 1.2 * cos(30), end1[1] - 1.2 * sin(30)), "400 N", dx=-26, dy=18)
+    f.arrow(end1, (end1[0] + 1.2 * cos(30), end1[1] - 1.2 * sin(30)), "400 N", dx=0, dy=26)
     f.dash(end1, (end1[0] + 1.3, end1[1])).angle(end1, -30, 0, r=34, label="30°", lr=50, dx=6)
     f.dash(A, (1.3, 0)).angle(A, 0, 60, r=26, label="60°", lr=42)
     f.text(A, "A", dx=-12, dy=8)
@@ -188,7 +188,7 @@ def fig_p3():
 
 
 def fig_p4():
-    f = Fig(-0.17, 0.12, -0.05, 0.12, maxH=230)
+    f = Fig(-0.17, 0.135, -0.05, 0.12, maxH=230)
     A = (0, 0)
     f.poly([(-0.15, -0.015), (-0.15, 0.0), (0, 0.0), (0.03, 0.075), (0.01, 0.08), (-0.02, 0.0)], "mem")
     f.pin(A)
@@ -197,7 +197,7 @@ def fig_p4():
     f.arrow((0.10, 0.075), (0.115, 0.075)).arrow((0.10, 0.03), (0.115, 0.03))
     f.text((0.10, 0.075), "100 N", dx=10, dy=-14).text((0.056, 0.03), "150 N", dy=-14)
     f.arrow((-0.15, 0.06), (-0.15, 0.004), "F", dx=-12)
-    f.text(A, "A", dx=-14, dy=-6).text((0.02, 0.075), "B", dx=-12, dy=-10)
+    f.text(A, "A", dx=18, dy=4).text((0.02, 0.075), "B", dx=-12, dy=-10)
     f.dim((-0.15, -0.035), (0, -0.035), "150 mm", off=0)
     f.dim((0.12, 0.0), (0.12, 0.03), "30 mm", off=0, dx=22).dim((0.12, 0.03), (0.12, 0.075), "45 mm", off=0, dx=22)
     return f.svg("Foot lever pinned at A: pedal force F 150 mm left of A; spring (30 mm above A) and link B (75 mm above A) both pull to the right.")
@@ -207,7 +207,7 @@ def fig_p5():
     f = Fig(-0.6, 7.6, -1.8, 1.9, maxH=210)
     f.line((0, 0), (7, 0)).roller((0, 0)).pin((7, 0))
     f.line((1.5, 0.2), (2.6, 0.2), "aux")
-    f.arrow((2 - 0.9, 0.2 + 0.9), (2, 0.2), "600 N", dx=-26, dy=-6)
+    f.arrow((2 - 0.9, 0.2 + 0.9), (2, 0.2), "600 N", dx=-40, dy=0)
     f.angle((2, 0.2), 90, 135, r=26, label="45°", lr=40, dy=-4)
     f.arrow((5, -0.05), (5, -1.3), "100 N", dx=-26, dy=-8)
     f.arrow((7, 1.3), (7, 0.08)).text((7, 1.3), "200 N", dy=-10)
@@ -217,11 +217,11 @@ def fig_p5():
 
 
 def fig_p6():
-    f = Fig(-0.6, 8.8, -1.5, 2.0, maxH=200)
+    f = Fig(-0.6, 9.8, -1.5, 2.0, maxH=200)
     f.line((0, 0), (8, 0)).pin((0, 0)).roller((8, 0))
     f.udl((0, 0), (8, 0), 0.9, "75 N/m", n=10)
     f.moment((8, 0), "800 N·m", ccw=False, dx=30, dy=-26)
-    f.text((0, 0), "A", dx=-14, dy=-10).text((8, 0), "B", dx=14, dy=12)
+    f.text((0, 0), "A", dx=-14, dy=-10).text((8, 0), "B", dx=28, dy=14)
     f.dim((0, -1.0), (8, -1.0), "8 m", off=0)
     return f.svg("Pin A, roller B, 75 N/m over the full 8 m and an 800 N·m clockwise couple at B.")
 
@@ -233,7 +233,7 @@ def fig_p7():
     f.udl(A, (1.5, 0), 0.0, None, n=6, h2=0.5)
     f.text((1.5, 0.5), "80 N/m", dy=-12)
     f.moment((1.5, 0), "90 N·m", ccw=False, dx=34, dy=20)
-    f.arrow((B7[0] - 0.35 * d7[0], B7[1] - 0.35 * d7[1]), B7, "F_B", dx=18, dy=-8)
+    f.arrow((B7[0] - 0.35 * d7[0], B7[1] - 0.35 * d7[1]), B7, "F_B", dx=-20, dy=-4)
     f.text(A, "A", dx=-12, dy=-12).text(B7, "B", dx=-14, dy=6)
     f.dash(A, (-0.6, 0)).angle(A, 150, 180, r=36, label="30°", lr=52)
     f.dim(B7, A, "0.75 m", off=22).dim(A, (1.5, 0), "1.5 m", off=-34)
@@ -244,7 +244,7 @@ def fig_p8():
     f = Fig(-0.6, 8.4, -1.4, 3.0, maxH=230)
     f.line((0, 0), (6, 0)).pin((0, 0))
     f.arrow((2 + 5 / 13 * 2.2, 12 / 13 * 2.2), (2, 0.06), "26 kN", dx=-32, dy=-4)
-    f.slope((2.9, 1.6), -5, 12, "5", "12", dx=22, dy=6)
+    f.slope((2.9, 1.6), -5, 12, "5", "12", dx=46, dy=6)
     f.arrow((6, 2.2), (6, 0.06), "F", dx=-12)
     f.line((6, 0), (7.6, 1.2), "sup").text((7.6, 1.2), "C", dx=12, dy=-4)
     f.slope((6.5, 0.1), 4, 3, "4", "3", dx=6, dy=28)

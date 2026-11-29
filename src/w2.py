@@ -192,7 +192,7 @@ def fig_lamp(load):
     f.text(A, "A", dx=12).text(B, "B", dx=12, dy=6).text(E, "E", dx=10, dy=-6)
     f.angle(B, 0, 45, r=24, label="45°", lr=40)
     f.angle(D, 0, 30, r=30, label="30°", lr=46)
-    f.slope((0.4, 1.0), 3, 4, "3", "4", dx=14, dy=0)
+    f.slope((0.4, 1.0), 3, 4, "3", "4", dx=28, dy=0)
     f.dash((B[0], B[1]), (B[0] + 1.0, B[1])).dash(D, (D[0] + 1.3, D[1]))
     return f.svg("Knots C and D. AC rises 4 up for 3 across, BC is at 45°, CD is horizontal and DE is at 30°.")
 
@@ -203,7 +203,7 @@ def fig_p1():
     f.wall((-2.6, 0), "left").spring((-2.6, 0), (-0.15, 0), coils=6)
     f.line(A, (1.0, 1.0 / tan(30) * 1.0))
     f.ceiling((0.8, 1.73), (1.3, 1.73))
-    f.arrow(A, (1.2, -0.9), "600 N", dx=28, dy=12)
+    f.arrow(A, (1.2, -0.9), "600 N", dx=36, dy=-4)
     f.node(A, label="A", dx=-10, dy=12).text((1.0, 1.73), "B", dx=-12, dy=-8).text((-2.6, 0), "C", dx=12, dy=14)
     f.dash(A, (0, 1.3)).angle(A, 60, 90, r=34, label="30°", lr=50)
     f.slope((0.25, -0.45), 4, -3, "4", "3", dx=-40, dy=8)
@@ -235,7 +235,7 @@ def fig_p3():
     f.node(A, label="A", dx=-4, dy=-14).node(D, label="D", dx=4, dy=-14)
     f.text(E, "E", dx=12, dy=4).text(Bp, "B", dx=-2, dy=-14)
     f.dash(A, (0.2, 0)).angle(A, -15, 0, r=46, label="θ", lr=56, dy=-2)
-    f.dim(A, D, "0.3 m", off=-24).dim(D, Bp, "0.15 m", off=-24, dy=8)
+    f.dim(A, D, "0.3 m", off=-24).dim(D, Bp, "0.15 m", off=-24, dy=20)
     f.dim((-0.12, 0.0), (-0.12, 0.4), "0.4 m", off=0, dx=-10)
     f.text((0.1, 0.25), "k = 500 N/m", dx=48)
     return f.svg("Bar AB pinned at A at 15° below horizontal; spring ED from E (0.4 m above A) to D, 0.3 m along the bar.")
@@ -312,7 +312,7 @@ def fig_p8():
 
 
 def fig_p9():
-    f = Fig(-0.05, 0.45, -0.3, 0.08, maxH=220)
+    f = Fig(-0.05, 0.56, -0.3, 0.08, maxH=220)
     A, C, Bp = (0, 0), (0.4, 0), (0.2, -0.15)
     f.ceiling((-0.04, 0.03), (0.04, 0.03)).ceiling((0.36, 0.03), (0.44, 0.03))
     f.dash(A, C)

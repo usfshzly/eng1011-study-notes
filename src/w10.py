@@ -236,7 +236,7 @@ def fig_wq1():
 
 
 def fig_wq2():
-    f = Fig(-150, 560, -195, 175, W=420, maxH=330)
+    f = Fig(-150, 620, -195, 175, W=420, maxH=330)
     f.rect((-120, -55), (-20, 55)).text((-70, 0), "P")
     f.line((-20, 0), (0, 0), "sup").line((0, -25), (0, 25), "sup")
     for s in (1, -1):
@@ -272,7 +272,7 @@ def fig_wq3():
     return diagram_pair(
         beam_fig_w3(), xs, V, M, 8,
         "Shear (up on the left face +) and bending moment (sagging +, drawn above the axis). The whole moment diagram is hogging: −22.5 kN·m at A, zero along BC, −4.5 kN·m over D.",
-        vlabels=[(0, 15, "15", 18, 14), (6.5, -6, "−6", -14, 12), (6.5, 6, "6", 12, -2)],
+        vlabels=[(0, 15, "15", 14, 30), (6.5, -6, "−6", -14, 12), (6.5, 6, "6", 12, -2)],
         mlabels=[(0, -22.5, "−22.5", 24, 4), (6.5, -4.5, "−4.5", 0, 14)])
 
 
@@ -314,7 +314,7 @@ def fig_p3():
     bars(f, [A, C, D, Fp])
     f.pin(A).pin(Fp).hinge(C).hinge(D)
     f.circle((1.235, 0.6), 0.035).wall((1.27, 0.6), "right", h=40)
-    f.node(B).arrow((-0.33, 0.3), B, "200 N", dy=-10)
+    f.node(B).arrow((-0.33, 0.3), B, "200 N", dx=-14, dy=-10)
     f.text(A, "A", dx=12, dy=-6).text(B, "B", dx=10).text(C, "C", dx=-10, dy=-8).text(D, "D", dy=-14)
     f.text(E, "E", dx=-12, dy=-8).text(Fp, "F", dx=-12, dy=-6)
     f.dim((0, -0.18), (1.2, -0.18), "1.2 m", off=0, dy=18)
@@ -352,12 +352,12 @@ def fig_p5():
     f.text(q5_A, "A", dx=-14, dy=-8).text(q5_C, "C", dx=14, dy=-8).text(q5_B, "B", dy=-14)
     f.text((-0.5, 0.56), "1.5 m", dx=18)
     f.dim((-1.5, -0.45), (-1.0, -0.45), "0.5 m", off=0, dy=18)
-    f.dim((2.2, 0), (2.2, 1.0), "1 m", off=0, dx=-30)
+    f.dim((2.2, 0), (2.2, 1.0), "1 m", off=0, dx=30)
     return f.svg("Semicircular two-member arch, radius 1.5 m, pins at A and C and hinge B at the crown. 2 kN acts down 0.5 m in from A; 1.5 kN acts right on BC, 1 m above the supports.")
 
 
 def fig_p6():
-    f = Fig(-12.5, 13.5, -2.8, 11.2, maxH=260)
+    f = Fig(-12.5, 14.5, -2.8, 11.2, maxH=260)
     f.poly(arc_pts(0, 0, 10, 8, 180, 90), "mem").poly(arc_pts(0, 0, 10, 8, 90, 0), "mem")
     f.pin((-10, 0)).pin((10, 0)).hinge((0, 8))
     for x in (-5, 5):
@@ -365,7 +365,7 @@ def fig_p6():
         f.arrow((x, y + 2.4), (x, y)).text((x, y + 2.4), "W/2", dy=-10)
     f.text((-10, 0), "A", dx=-14, dy=-8).text((10, 0), "C", dx=14, dy=-8).text((0, 8), "B", dy=-14)
     f.dim((-10, -2.2), (10, -2.2), "20 m", off=0, dy=18)
-    f.dim((12.6, 0), (12.6, 8), "8 m", off=0, dx=-22)
+    f.dim((12.6, 0), (12.6, 8), "8 m", off=0, dx=28)
     f.dim((-10, 2.0), (-5, 2.0), "5 m", off=0)
     return f.svg("Three-pin arch, 20 m span and 8 m rise. Each half weighs W/2, acting 5 m in from its support.")
 
@@ -380,9 +380,9 @@ def fig_p7():
     f.arrow((270, -95), (270, -52), "100 N", dx=34)
     f.dash(A, (0, 45)).dash((270, 16), (270, 45))
     f.dim((0, 45), (270, 45), "270 mm", off=0)
-    f.dim(A, O, "60 mm", off=-16, dx=24, dy=4)
-    f.arrow((O[0] - 28 * cos(45), O[1] + 28 * sin(45)), O, "F", dx=-10, dy=-4)
-    f.text(A, "A", dx=-12, dy=-10)
+    f.dim(A, O, "60 mm", off=-16, dx=36, dy=14)
+    f.arrow((O[0] - 28 * cos(45), O[1] + 28 * sin(45)), O, "F", dx=-12, dy=14)
+    f.text(A, "A", dx=14, dy=-14)
     return f.svg("Slip-joint pliers (schematic). The grip of 100 N acts 270 mm from pin A; the jaw meets the nut 60 mm from A along a line at 45°, and the jaw force F is at right angles to that line.")
 
 
@@ -403,7 +403,7 @@ def fig_p9():
     D = (-1.25 * cos(38), -1.25 * sin(38))
     bars(f, [D, A, (9.6, 0.6)], [(-1.2, 0.2), A, (9.6, -1.2)])
     f.circle((D[0] - 0.4, D[1] + 0.25), 0.45).hinge(A)
-    f.arrow((9, 1.8), (9, 0.55), "25 N", dx=-28).arrow((9, -2.6), (9, -1.15), "25 N", dx=-28)
+    f.arrow((9, 1.8), (9, 0.55), "25 N", dx=26).arrow((9, -2.6), (9, -1.15), "25 N", dx=-28)
     f.dash(A, (0, 1.3)).dash((9, 0.6), (9, 1.3))
     f.dim((0, 1.3), (9, 1.3), "9 cm", off=0)
     f.dim(D, A, "1.25 cm", off=-16, dx=26, dy=6)

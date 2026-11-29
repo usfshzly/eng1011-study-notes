@@ -227,9 +227,9 @@ def fig_hoist():
         f.circle((p[0], p[1] - 70), 50, "pul")
     pins(f, A, C, B)
     f.line(G, (G[0], -420), "sup").block((G[0], -560), 420, 260, "200 kg")
-    f.text(G, "G", dx=-12, dy=-8).text(A, "A", dy=-14).text(C, "C", dx=10, dy=-12).text(B, "B", dx=14).text(D, "D", dx=14, dy=-8).text(E, "E", dx=-12, dy=-10)
+    f.text(G, "G", dx=-12, dy=-8).text(A, "A", dy=-14).text(C, "C", dx=10, dy=-12).text(B, "B", dx=20, dy=-14).text(D, "D", dx=14, dy=-8).text(E, "E", dx=-12, dy=-10)
     f.dim((G[0], 230), (A[0], 230), "1250 mm", off=0).dim((A[0], 230), (0, 230), "350 mm", off=0)
-    f.dim(C, B, "850 mm", off=-26, dx=26).dim(B, D, "550 mm", off=-26, dx=26)
+    f.dim(C, B, "850 mm", off=36).dim(B, D, "550 mm", off=36)
     f.dash(C, (0, 260)).angle(C, 90, 100, r=60, label="10°", lr=74, dy=-4)
     f.dim((E[0], D[1] - 260), (D[0], D[1] - 260), "L", off=0, dy=18)
     return f.svg("Engine hoist: boom GAC pinned to column CD at C, hydraulic cylinder AB, base ED on wheels at E and D. The column leans 10° from the vertical.")
@@ -293,17 +293,17 @@ def fig_l(fixed=False):
 
 
 def fig_portal():
-    f = Fig(-1.9, 3.2, -1.0, 5.5, maxH=330)
+    f = Fig(-2.9, 3.2, -1.0, 5.5, maxH=330)
     A, B, C, D, E, Fp = (0, 0), (2, 0), (2, 4.5), (0, 4.5), (0, 3), (2, 1.5)
     bars(f, [A, E, D, C, Fp, B], [E, Fp])
     f.pin(A).pin(B)
     pins(f, D, C, E, Fp)
     harrows(f, 0, 0, 4.5, 0.6, n=9, label="400 N/m")
     f.arrow((1, 5.4), (1, 4.52), "500 N", dx=26, dy=-6)
-    for p, l, dx, dy in ((A, "A", 14, -8), (B, "B", 14, -8), (C, "C", 12, -10), (D, "D", 12, -10), (E, "E", 12, -10), (Fp, "F", -12, -10)):
+    for p, l, dx, dy in ((A, "A", 14, -8), (B, "B", 14, -8), (C, "C", 12, -10), (D, "D", 12, -10), (E, "E", 12, -10), (Fp, "F", -14, 14)):
         f.text(p, l, dx=dx, dy=dy)
     f.dim((2.8, 4.5), (2.8, 1.5), "3 m", off=0, dx=12).dim((2.8, 1.5), (2.8, 0), "1.5 m", off=0, dx=16)
-    f.dim((-1.6, 4.5), (-1.6, 3), "1.5 m", off=0, dx=-14).dim((-1.6, 3), (-1.6, 0), "3 m", off=0, dx=-8)
+    f.dim((-2.4, 4.5), (-2.4, 3), "1.5 m", off=0, dx=-14).dim((-2.4, 3), (-2.4, 0), "3 m", off=0, dx=-8)
     f.dim((0, -0.6), (2, -0.6), "2 m", off=0, dy=18)
     return f.svg("Portal: post AED (pinned at A), beam DC, post BFC (pinned at B), brace EF. 400 N/m acts horizontally on AED; 500 N acts down at mid-span of DC. Width 2 m.")
 
@@ -346,7 +346,7 @@ def fig_toggle():
 
 
 def fig_collar():
-    f = Fig(-1.0, 5.0, -1.3, 1.8, maxH=240)
+    f = Fig(-1.0, 5.0, -1.6, 1.8, W=440)
     A, B = (0, 0), (2.5, 0)
     C = (2.5 + 2 * cos(30), 2 * sin(30))
     M = (2.5 + cos(30), sin(30))
@@ -354,12 +354,12 @@ def fig_collar():
     f.poly([(-0.25, 0.05), (0.05, -0.25), (0.25, -0.05), (-0.05, 0.25)], "blk", closed=True)
     bars(f, [A, B, C])
     f.hinge(B).hinge(C).wall((C[0] + 0.2, C[1]), "right", h=40).line(C, (C[0] + 0.2, C[1]), "sup")
-    f.arrow((1.25, 0.9), (1.25, 0.03), "750 N", dx=28)
+    f.arrow((1.25, 0.9), (1.25, 0.03), "750 N", dx=-28)
     f.arrow(M, (M[0] + 0.45, M[1] - 0.78), "600 N", dx=36, dy=12)  # drawn from the mid-point outward: same direction, clear of the dimensions
     f.text(A, "A", dx=-4, dy=-16).text(B, "B", dy=14).text(C, "C", dx=-4, dy=-14)
-    f.dim((0, -0.6), (1.25, -0.6), "1.25 m", off=0, dy=18).dim((1.25, -0.6), (2.5, -0.6), "1.25 m", off=0, dy=18)
+    f.dim((0, -1.1), (1.25, -1.1), "1.25 m", off=0, dy=18).dim((1.25, -1.1), (2.5, -1.1), "1.25 m", off=0, dy=18)
     f.dim(B, M, "1 m", off=24, dy=4).dim(M, C, "1 m", off=24, dy=4)
-    f.angle(B, 0, 30, r=40, label="30°", lr=52).dash(B, (3.4, 0))
+    f.angle(B, 0, 30, r=26, label="30°", lr=43).dash(B, (3.4, 0))
     f.text((-0.8, 0.8), "rod at 45°", dy=-10)
     return f.svg("Bar AB (horizontal, 2.5 m) is fixed to a collar A that slides on a smooth rod at 45°. Bar BC rises at 30° to wall pin C; 600 N acts at right angles to BC at its mid-point.")
 
@@ -388,11 +388,11 @@ def fig_table_bmd():
     return diagram_pair(f.svg(""), xs, V, M, 1.6,
                         "Table top: shear (up on the left face +) in N, moment (sagging +, above the axis) in N·m. V = 0 at 0.6875 m from B, where M = 70.9 N·m.",
                         vlabels=[(0, t_Ay, n(t_Ay, 2), 26, 14), (1.6, -t_E, n(-t_E, 2), -24, 16)], vu="N", mu="N·m",
-                        mlabels=[(0.6, t_Ay * 0.6, n(t_Ay * 0.6, 2), -10, -8), (t_xmax, t_Mmax, n(t_Mmax, 1), 10, -8)])
+                        mlabels=[(0.6, t_Ay * 0.6, n(t_Ay * 0.6, 2), -10, -8), (t_xmax, t_Mmax, n(t_Mmax, 1), 10, 20)])
 
 
 def fig_clamp():
-    f = Fig(-7, 6, -13, 2.2, W=380, maxH=360)
+    f = Fig(-7, 7, -13, 2.2, W=380, maxH=360)
     A, B, C = (0, 0), (2, 0), (2, -1.25)
     D = (0, -6.25)
     tip = (-4, 0)
@@ -404,7 +404,7 @@ def fig_clamp():
     for p, l, dx, dy in ((A, "A", -10, -10), (B, "B", 10, -10), (C, "C", 12, 2), (D, "D", -12, 4)):
         f.text(p, l, dx=dx, dy=dy)
     f.dim((-4, 1.4), (0, 1.4), "4 cm", off=0).dim((0, 1.4), (2, 1.4), "2 cm", off=0)
-    f.dim((4.2, 0), (4.2, -1.25), "1.25 cm", off=0, dx=24).dim((4.2, -1.25), (4.2, -6.25), "5 cm", off=0, dx=14).dim((4.2, -6.25), (4.2, -11.25), "5 cm", off=0, dx=14)
+    f.dim((5.2, 0), (5.2, -1.25), "1.25 cm", off=0, dx=24).dim((5.2, -1.25), (5.2, -6.25), "5 cm", off=0, dx=14).dim((5.2, -6.25), (5.2, -11.25), "5 cm", off=0, dx=14)
     return f.svg("Toggle clamp (cm): top jaw (block at 4 cm left of pin A, handle pin B 2 cm right of A); handle BC down from B; link CD (2 across, 5 down) to the frame at D; 50 N squeezes the grips 11.25 cm below B.")
 
 
@@ -416,7 +416,7 @@ def fig_pallet():
     pins(f, P["G"], P["E"], P["Fp"], P["D"], P["B"], P["C"])
     f.node(P["A"]).node(P["H"]).node(P["I"])
     f.arrow(P["A"], (840, 0), None).text((800, 0), "P", dy=-12)
-    for k, l, dx, dy in (("H", "H", -12, -6), ("I", "I", -12, 6), ("G", "G", -4, -14), ("E", "E", 0, -14), ("Fp", "F", 0, 16), ("D", "D", 12, -10), ("B", "B", 0, -14), ("C", "C", 0, 16), ("A", "A", 0, -14)):
+    for k, l, dx, dy in (("H", "H", -12, -6), ("I", "I", -12, 6), ("G", "G", -4, -14), ("E", "E", 0, -14), ("Fp", "F", 0, 16), ("D", "D", 0, -14), ("B", "B", 0, -14), ("C", "C", 0, 16), ("A", "A", 0, -14)):
         f.text(P[k], l, dx=dx, dy=dy)
     xs = [0, 150, 300, 450, 750]
     for i, l in enumerate(["150", "150", "150", "300"]):

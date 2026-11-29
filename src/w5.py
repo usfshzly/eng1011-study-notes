@@ -187,9 +187,9 @@ def fig_q5():
                 "Stress–strain curve redrawn from the printed points; the dashed lines are the 0.2% offset and the elastic unloading line from fracture.",
                 marks=q5[1:], aux=[((0.002, 0), (0.002 + 175 / q5_E, 175)), ((q5_frac, 0), (0.026, 180))],
                 labels=[(0.0005, 75, "(0.0005, 75)", 8, 4, "start"), (0.001, 150, "(0.001, 150)", 8, 16, "start"),
-                        (0.002, 155, "(0.002, 155)", 6, -10, "start"), (0.015, 190, "(0.015, 190)", -4, -8, "end"),
+                        (0.002, 155, "(0.002, 155)", 2, -22, "start"), (0.015, 190, "(0.015, 190)", -4, -8, "end"),
                         (0.020, 200, "(0.020, 200)", -6, 18), (0.022, 205, "(0.022, 205)", 0, -10), (0.026, 180, "(0.026, 180)", -4, 34, "end"),
-                        (q5_frac, 0, "0.0248", -2, -6, "end")])
+                        (q5_frac, 0, "0.0248", -2, -6, "end")], W=520, H=280, wide=True)
 
 
 def fig_q6():
@@ -226,7 +226,7 @@ def fig_p3():
     return plot([curve], 0.24, 180, [0, 0.05, 0.1, 0.15, 0.2], [0, 50, 100, 150], "Strain", "Stress (MPa)",
                 "Sketch for Practice Q3(a). Fracture at strain 0.20 with 80 MPa; unloading (dashed) recovers 0.008, leaving the 20% ductility.",
                 marks=[(p3_ey, 100), (0.10, 150), (0.20, 80)], aux=[((0.20, 80), (0.20 - 80 / 10000, 0))],
-                labels=[(p3_ey, 100, "(0.01, 100)", 6, -8, "start"), (0.10, 150, "(0.10, 150)", 0, -10), (0.20, 80, "(0.20, 80)", -6, -10, "end"),
+                labels=[(p3_ey, 100, "(0.01, 100)", 12, 12, "start"), (0.10, 150, "(0.10, 150)", 0, -10), (0.20, 80, "(0.20, 80)", -14, 8, "end"),
                         (0.192, 0, "ductility 0.20", -2, -6, "end")])
 
 

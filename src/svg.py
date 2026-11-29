@@ -13,6 +13,10 @@ def _f(v):
 class Fig:
     def __init__(self, xmin, xmax, ymin, ymax, W=340, pad=34, maxH=300):
         self.x0, self.y1 = xmin, ymax
+        if W >= 300:
+            # Labels are a fixed size, so a height limit that shrinks the drawing crowds them together.
+            # Let it grow to fill the width, up to 330 px tall. (Small multiples with W < 300 keep theirs.)
+            maxH = max(maxH, 330)
         sx = (W - 2 * pad) / (xmax - xmin)
         sy = (maxH - 2 * pad) / (ymax - ymin) if ymax > ymin else sx
         self.s = min(sx, sy)
@@ -193,7 +197,11 @@ class Fig:
             o.append(f'<line class="dimc" x1="{_f(px+nx*3)}" y1="{_f(py+ny*3)}" x2="{_f(qx+nx*4)}" y2="{_f(qy+ny*4)}"/>')
         o.append(self.head_px(ax, ay, -ux, -uy, 6).replace('class="head"', 'class="dimh"'))
         o.append(self.head_px(bx, by, ux, uy, 6).replace('class="head"', 'class="dimh"'))
-        o.append(self._t((ax + bx) / 2 + nx * 9 + dx, (ay + by) / 2 + ny * 9 + 4 + dy, label))
+        # Keep the whole label off its own line: it needs half its size, measured along the line's normal, plus 3 px.
+        d = 9 + dx * nx + dy * ny
+        need = abs(nx) * 3.95 * len(label) + abs(ny) * 6 + 3
+        push = math.copysign(max(need - abs(d), 0), d)
+        o.append(self._t((ax + bx) / 2 + nx * (9 + push) + dx, (ay + by) / 2 + ny * (9 + push) + 4 + dy, label))
         self.parts.append("".join(o))
         return self
 
@@ -264,7 +272,8 @@ class Fig:
     def svg(self, caption, aria=None):
         aria = aria or caption
         body = "".join(self.parts)
-        return (f'<figure><svg viewBox="0 0 {self.W} {_f(self.H)}" role="img" aria-label="{aria}">'
+        cls = ' class="wide"' if self.W >= 440 else ""   # big canvases get the wider column so their text isn't shrunk
+        return (f'<figure{cls}><svg viewBox="0 0 {self.W} {_f(self.H)}" role="img" aria-label="{aria}">'
                 f"{body}</svg><figcaption>{caption}</figcaption></figure>")
 
 

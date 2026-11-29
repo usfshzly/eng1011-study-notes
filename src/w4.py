@@ -169,25 +169,25 @@ def draw(f, nodes, members, labels, supports=(), loads=(), cut=None):
 def fig_q1():
     f = Fig(-0.8, 9.6, -1.6, 5.4, maxH=250)
     draw(f, N1, M1, {"A": (-14, -4), "B": (0, 22), "C": (14, -6), "D": (-12, -6)},
-         [("roller", "A"), ("pin", "C")], [("D", (-1.6, 0), "4.5 kN", 0, -10)])
+         [("roller", "A"), ("pin", "C")], [("D", (-1.6, 0), "4.5 kN", 50, 4)])
     f.dim((0, 4.8), (4, 4.8), "4 m", off=0).dim((4, 4.8), (8, 4.8), "4 m", off=0).dim((8.9, 0), (8.9, 4), "4 m", off=0, dx=14)
     return f.svg("Truss ABCD: roller at A, pin at C, 4.5 kN acting left at D. AD and CD are at 45°.")
 
 
 def fig_q2(cut=None, cap="Truss with a pin at A, a roller at D and 12 kN down at C."):
-    f = Fig(-0.8, 9.8, -2.8, 3.8, maxH=240)
+    f = Fig(-1.3, 9.8, -2.8, 3.8, maxH=240)
     draw(f, N2, M2, {"A": (-14, -4), "B": (-10, 18), "C": (12, -8), "D": (14, -6), "G": (-10, -8), "E": (10, -8)},
          [("pin", "A"), ("roller", "D")], [], cut)
     f.arrow((6, -0.05), (6, -1.5), "12 kN", dx=26, dy=4)      # hangs down from C
     for i in range(3):
         f.dim((3 * i, -2.2), (3 * i + 3, -2.2), "3 m", off=0)
-    f.dim((-0.5, 0), (-0.5, 3), "3 m", off=0, dx=-14)
+    f.dim((-1.0, 0), (-1.0, 3), "3 m", off=0, dx=-14)
     return f.svg(cap)
 
 
 def fig_q3():
     f = Fig(-0.8, 9.0, -2.7, 4.4, maxH=240)
-    draw(f, N3, M3, {"A": (-14, -4), "E": (0, 24), "D": (14, -8), "B": (-10, -8), "C": (10, -8)},
+    draw(f, N3, M3, {"A": (-14, -4), "E": (0, 34), "D": (14, -8), "B": (-10, -8), "C": (10, -8)},
          [("pin", "A"), ("pin", "E")], [])
     f.arrow((8, -0.05), (8, -1.5), "P", dx=12, dy=4)          # hangs down from D
     f.angle((0, 0), 0, 60, r=26, label="60°", lr=40).angle((8, 0), 120, 180, r=26, label="60°", lr=40)
@@ -239,12 +239,12 @@ def fig_p3():
 
 
 def fig_p4():
-    f = Fig(-0.8, 7.0, -1.8, 4.0, maxH=250)
-    draw(f, N6, M6, {"E": (12, 16), "D": (0, 18), "C": (12, -8), "B": (0, -10), "A": (12, -6)},
+    f = Fig(-0.8, 7.0, -2.2, 4.0, maxH=250)
+    draw(f, N6, M6, {"E": (12, 16), "D": (10, -8), "C": (12, -8), "B": (0, -10), "A": (12, -6)},
          [("wall", "A", "left"), ("wall", "E", "left")], [])
-    f.arrow((3, -0.05), (3, -1.2), "P₁", dx=-12).arrow((6, -0.05), (6, -1.2), "P₂", dx=12)
+    f.arrow((3, -0.05), (3, -1.2), "P₁", dx=-14).arrow((6, -0.05), (6, -1.2), "P₂", dx=12)
     f.angle((0, 0), 0, 30, r=34, label="30°", lr=50).angle((6, 0), 150, 180, r=34, label="30°", lr=50)
-    f.dim((0, -0.6), (3, -0.6), "3 m", off=0).dim((3, -0.6), (6, -0.6), "3 m", off=0)
+    f.dim((0, -1.8), (3, -1.8), "3 m", off=0).dim((3, -1.8), (6, -1.8), "3 m", off=0)
     return f.svg("Wall-mounted truss pinned at A and E; P₁ at D and P₂ at C, both 4 kN. EB and CB are at 30° to the horizontal.")
 
 
@@ -261,14 +261,14 @@ def fig_p5(cut=None, cap="Cantilever truss pinned to a wall at G and A, loaded 3
 
 
 def fig_p7(cut=None, cap="Pratt roof truss: pin at A, roller at G, 300 N at C and 400 N at D. Six 2 m panels, 3 m rise."):
-    f = Fig(-0.8, 12.8, -2.2, 5.0, maxH=240, W=420)
+    f = Fig(-0.8, 13.4, -2.2, 5.0, maxH=240, W=420)
     lab = {k: (0, 18) for k in "ALKJIHG"}
     lab.update({"B": (-10, -8), "C": (-10, -8), "D": (12, -8), "E": (10, -8), "F": (10, -8)})
     lab["A"] = (-12, -6); lab["G"] = (12, -6)
     draw(f, N8, M8, lab, [("pin", "A"), ("roller", "G")],
          [("C", (0, -1.2), "300 N", 0, -26), ("D", (0, -1.2), "400 N", 0, -26)], cut)   # vec = force direction: down
     f.dim((0, -1.8), (12, -1.8), "12 m (6 @ 2 m)", off=0)
-    f.dim((12.4, 0), (12.4, 3), "3 m", off=0, dx=14)
+    f.dim((13.1, 0), (13.1, 3), "3 m", off=0, dx=14)
     return f.svg(cap)
 
 
@@ -283,13 +283,13 @@ def fig_p9():
 
 
 def fig_p10():
-    f = Fig(-0.6, 8.3, -3.6, 3.6, maxH=270)
+    f = Fig(-0.6, 8.8, -3.6, 3.6, maxH=270)
     draw(f, N10, M10, {"F": (-12, -6), "G": (0, 18), "H": (-12, 16), "C": (8, -10), "E": (-10, -8), "D": (10, -8),
                        "I": (-12, 4), "B": (-10, 16), "A": (-12, 4)},
          [("roller", "F"), ("pin", "A")], [("E", (0, -0.8), "40 kN", 0, -23), ("D", (0, -0.8), "50 kN", 0, -23)], ((3.0, 2.4), (3.0, -0.6)))
     f.arrow((7.2, 0), (6.05, 0), "30 kN", dx=4, dy=16).arrow((7.2, -1.5), (6.05, -1.5), "40 kN", dx=4, dy=16)
     f.dim((0, 3.2), (2, 3.2), "2 m", off=0).dim((2, 3.2), (4, 3.2), "2 m", off=0).dim((4, 3.2), (6, 3.2), "2 m", off=0)
-    f.dim((7.3, 1.5), (7.3, 0), "1.5 m", off=0, dx=20).dim((7.3, 0), (7.3, -1.5), "1.5 m", off=0, dx=20).dim((7.3, -1.5), (7.3, -3), "1.5 m", off=0, dx=20)
+    f.dim((7.8, 1.5), (7.8, 0), "1.5 m", off=0, dx=20).dim((7.8, 0), (7.8, -1.5), "1.5 m", off=0, dx=20).dim((7.8, -1.5), (7.8, -3), "1.5 m", off=0, dx=20)
     return f.svg("Truss with a roller at F and a pin at A. The dashed line is the section through ED, EH and GH.")
 
 
