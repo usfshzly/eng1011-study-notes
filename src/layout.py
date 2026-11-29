@@ -57,7 +57,7 @@ footer.foot{margin-top:34px;border-top:1px solid var(--line);padding-top:12px;fo
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px}.pager a{flex:1;border:1px solid var(--line);border-radius:6px;padding:10px 14px;text-decoration:none;color:var(--ink);background:var(--card)}
 .pager a small{display:block;color:var(--dim);font-size:.78rem}.pager a.next{text-align:right}.pager a:hover{border-color:var(--accent)}
 h2.sec{font-size:1.55rem;font-weight:600;margin:30px 0 12px;padding-top:4px}.body>h2.sec:first-child{margin-top:4px}.card ul,.card ol{margin:6px 0 8px;padding-left:22px}.card li{margin:3px 0}.cite.from{margin-top:10px}.label{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:14px 0 4px}
-.vid{max-width:560px;margin:14px 0 6px}.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+.vid{max-width:560px;margin:14px 0 6px}.vid.on{max-width:none}.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
 .play{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:6px;line-height:1.35}.play:hover{border-color:var(--accent)}
 .play i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--on);font-style:normal;padding-left:3px}.play b,.play small{display:block}.play small{color:var(--dim)}
 .why p{margin:6px 0}.why ul{margin:4px 0 6px;padding-left:20px}
@@ -112,7 +112,7 @@ function notes(n){const N=(D.N||{})[n];if(!N)return '';
 // The player is only created on click, so opening a page sends nothing to YouTube.
 const ytLink=v=>`https://www.youtube.com/watch?v=${v[0]}${v[3]?'&amp;t='+v[3]+'s':''}`;
 const video=v=>`<div class="vid"><p class="label">Watch</p><button class="play" data-vid="${v[0]}" data-start="${v[3]}" data-title="${esc(v[1])}"><i aria-hidden="true">▶</i><span><b>${esc(v[1])}</b><small>${esc(v[2])} · plays from YouTube</small></span></button><a class="small" href="${ytLink(v)}" target="_blank" rel="noopener">Open on YouTube</a></div>`;
-function play(b){const d=b.dataset,f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${d.vid}?autoplay=1&start=${d.start}`;f.title=d.title;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.replaceWith(f);f.focus()}
+function play(b){const d=b.dataset,f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${d.vid}?autoplay=1&controls=1&fs=1&rel=0&playsinline=1&start=${d.start}`;f.title=d.title;f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write; web-share; accelerometer; gyroscope';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';b.parentNode.classList.add('on');b.replaceWith(f);f.focus()}
 function view(p){
  if(p==='home')return home();
  if(p==='formulas')return page_('Formula references','<p class="lead">Every formula has an ID. Worked steps link back here.</p>'+formulas(D.F)+pager(12));
