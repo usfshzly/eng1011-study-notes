@@ -166,7 +166,7 @@ NOTES = {
 [], W6 + " (Additive manufacturing: 3D printing; FDM structures are anisotropic)"),
 ("Thermal strain",
 "A change in temperature makes a free material expand or contract by a strain proportional to the change:\n> ε = α ΔT\nIf the member is held so it cannot move, this strain becomes a stress instead.",
-["H1"], "ENG1011 formula sheet: Materials processing"),
+["H1"], "Formula sheet: Materials processing"),
 ],
 },
 
@@ -281,7 +281,7 @@ NOTES = {
 }
 
 HOME = {
-"about": "ENG1011 builds one idea at a time. Weeks 1–4 are statics: forces, equilibrium, springs and pulleys, rigid bodies and trusses. Weeks 5–6 look at the materials those structures are made of: stress, strain and how processing changes properties. Weeks 7–9 bring the two together in design: sizing axial members against yielding and buckling, then beams against bending stress and deflection. Weeks 10–11 return to statics for frames and machines, using every tool from the earlier weeks.",
+"about": "The unit builds one idea at a time. Weeks 1–4 are statics: forces, equilibrium, springs and pulleys, rigid bodies and trusses. Weeks 5–6 look at the materials those structures are made of: stress, strain and how processing changes properties. Weeks 7–9 bring the two together in design: sizing axial members against yielding and buckling, then beams against bending stress and deflection. Weeks 10–11 return to statics for frames and machines, using every tool from the earlier weeks.",
 "use": [
   "Start each week with its Introduction and explanation section. It summarises the pre-workshop videos and links every formula to the Formula references page.",
   "Then try each worked question yourself before you open the steps. Reveal one step at a time and only look at the answer when you are stuck.",

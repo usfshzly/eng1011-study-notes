@@ -10,7 +10,5 @@ tools/pdfpng
 tools/pdftext
 __pycache__/
 _site/
-eng1011-study.html
-eng1011-claude-code-prompt.md
-eng1011-physics-reference.html
+physics-study-guide.html
 PROGRESS.md

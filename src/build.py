@@ -1,4 +1,4 @@
-"""Build eng1011-study.html from src/template.html, src/week1.json and src/wN.py modules.
+"""Build physics-study-guide.html from src/template.html, src/week1.json and src/wN.py modules.
 
 Run:  python3 src/build.py
 Each wN.py defines:
@@ -16,7 +16,7 @@ ap = argparse.ArgumentParser()
 # Weeks that are finished and verified. Add a week here once its wN.py is done.
 PUBLISH = "2,3,4,5,6,7,8,9,10,11"
 ap.add_argument("--weeks", default=PUBLISH, help="comma list, e.g. 3,4 (default: PUBLISH)")
-ap.add_argument("--out", default=os.path.join(ROOT, "eng1011-study.html"))
+ap.add_argument("--out", default=os.path.join(ROOT, "physics-study-guide.html"))
 args = ap.parse_args()
 ONLY = {int(w) for w in args.weeks.split(",") if w}
 

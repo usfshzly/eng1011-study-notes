@@ -4,28 +4,28 @@
    "E1",
    "Force equilibrium",
    "ΣF = ma = 0   →   ΣFx = 0,  ΣFy = 0",
-   "ENG1011 formula sheet: Equilibrium equations",
+   "Formula sheet: Equilibrium equations",
    1
   ],
   [
    "E2",
    "Moment equilibrium",
    "ΣM = 0",
-   "ENG1011 formula sheet: Equilibrium equations",
+   "Formula sheet: Equilibrium equations",
    3
   ],
   [
    "T1",
    "Cosine rule",
    "c = √(a² + b² − 2ab cos C)",
-   "ENG1011 formula sheet: Trigonometry; slides 1.3",
+   "Formula sheet: Trigonometry; slides 1.3",
    1
   ],
   [
    "T2",
    "Sine rule",
    "a / sin A = b / sin B = c / sin C",
-   "ENG1011 formula sheet: Trigonometry; slides 1.3",
+   "Formula sheet: Trigonometry; slides 1.3",
    1
   ],
   [
@@ -81,161 +81,161 @@
    "S1",
    "Spring force",
    "F = kx",
-   "ENG1011 formula sheet: Springs and pulleys",
+   "Formula sheet: Springs and pulleys",
    2
   ],
   [
    "S2",
    "Springs in series",
    "1/k_eq = 1/k₁ + 1/k₂ + … + 1/kₙ",
-   "ENG1011 formula sheet: Springs and pulleys",
+   "Formula sheet: Springs and pulleys",
    2
   ],
   [
    "S3",
    "Springs in parallel",
    "k_eq = k₁ + k₂ + … + kₙ",
-   "ENG1011 formula sheet: Springs and pulleys",
+   "Formula sheet: Springs and pulleys",
    2
   ],
   [
    "P1",
    "Mechanical advantage",
    "MA = F_out / F_in = d_in / d_out",
-   "ENG1011 formula sheet: Springs and pulleys",
+   "Formula sheet: Springs and pulleys",
    2
   ],
   [
    "M1",
    "Normal stress",
    "σₙ = F / A₀",
-   "ENG1011 formula sheet: Mechanical properties",
+   "Formula sheet: Mechanical properties",
    5
   ],
   [
    "M2",
    "Normal strain",
    "εₙ = (l_f − l₀) / l₀",
-   "ENG1011 formula sheet: Mechanical properties",
+   "Formula sheet: Mechanical properties",
    5
   ],
   [
    "M3",
    "Young's modulus",
    "E = σ / ε",
-   "ENG1011 formula sheet: Mechanical properties",
+   "Formula sheet: Mechanical properties",
    5
   ],
   [
    "H1",
    "Thermal strain",
    "ε = α ΔT",
-   "ENG1011 formula sheet: Materials processing",
+   "Formula sheet: Materials processing",
    6
   ],
   [
    "H2",
    "Percentage cold work",
    "%CW = (A₀ − A_f) / A₀   (× 100 for a percentage)",
-   "ENG1011 formula sheet: Materials processing",
+   "Formula sheet: Materials processing",
    6
   ],
   [
    "B1",
    "Euler buckling load",
    "Pe = π²EI / Le²,   Le = kL   (k: pin-pin 1, fixed-fixed 0.5, fixed-pinned 0.7, fixed-free 2)",
-   "ENG1011 formula sheet: Axial buckling",
+   "Formula sheet: Axial buckling",
    7
   ],
   [
    "I1",
    "Centroid",
    "y_c = Σ Aᵢyᵢ / A_total",
-   "ENG1011 formula sheet: Centroid and second moment of area",
+   "Formula sheet: Centroid and second moment of area",
    7
   ],
   [
    "I2",
    "I of a rectangle and a circle",
    "I_rect = bd³/12,   I_circle = πr⁴/4",
-   "ENG1011 formula sheet: Centroid and second moment of area",
+   "Formula sheet: Centroid and second moment of area",
    7
   ],
   [
    "I3",
    "Parallel axis theorem",
    "I = Σ Iᵢ + Σ (shiftᵢ)² Aᵢ",
-   "ENG1011 formula sheet: Centroid and second moment of area",
+   "Formula sheet: Centroid and second moment of area",
    7
   ],
   [
    "V1",
    "Shear, moment and load",
    "V = dM/dx,   w(x) = dV/dx,   V = ∫w(x) dx",
-   "ENG1011 formula sheet: Beam shear and bending",
+   "Formula sheet: Beam shear and bending",
    8
   ],
   [
    "V2",
    "Bending stress",
    "σ = My / I = M / Z",
-   "ENG1011 formula sheet: Beam bending stress",
+   "Formula sheet: Beam bending stress",
    9
   ],
   [
    "Y1",
    "Deflection, simply supported, full UDL",
    "y_max = −5wL⁴ / (384EI)",
-   "ENG1011 formula sheet: Beam deflection",
+   "Formula sheet: Beam deflection",
    9
   ],
   [
    "Y2",
    "Deflection, central point load",
    "y_mid = −PL³ / (48EI)",
-   "ENG1011 formula sheet: Beam deflection",
+   "Formula sheet: Beam deflection",
    9
   ],
   [
    "Y3",
    "Deflection, UDL on one half",
    "y_mid = −5wL⁴ / (768EI)",
-   "ENG1011 formula sheet: Beam deflection",
+   "Formula sheet: Beam deflection",
    9
   ],
   [
    "Y4",
    "Deflection, UDL on first third",
    "y_mid = −wL⁴ / (311EI)",
-   "ENG1011 formula sheet: Beam deflection",
+   "Formula sheet: Beam deflection",
    9
   ],
   [
    "Y5",
    "Cantilever, full UDL",
    "y_max = −wL⁴ / (8EI)",
-   "ENG1011 formula sheet: Beam deflection",
+   "Formula sheet: Beam deflection",
    9
   ],
   [
    "Y6",
    "Cantilever, end moment",
    "y_max = −ML² / (2EI)",
-   "ENG1011 formula sheet: Beam deflection",
+   "Formula sheet: Beam deflection",
    9
   ],
   [
    "Y7",
    "Cantilever, end point load",
    "y_max = −PL³ / (3EI)",
-   "ENG1011 formula sheet: Beam deflection",
+   "Formula sheet: Beam deflection",
    9
   ],
   [
    "Y8",
    "Point load anywhere (0 ≤ x ≤ a)",
    "v = −Pbx (L² − b² − x²) / (6EIL)",
-   "ENG1011 formula sheet: Beam deflection",
+   "Formula sheet: Beam deflection",
    9
   ]
  ],

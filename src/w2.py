@@ -4,7 +4,7 @@ from svg import Fig
 
 F = [
     ["S4", "Spring length", "L = L₀ + x   (stretched length = unstretched length + deformation)",
-     "ENG1011 2026 Oct Sem Week 2 Workshop 2 slides, Q2 working (L_f = L_i + x)", 2],
+     "2026 Oct Sem Week 2 Workshop 2 slides, Q2 working (L_f = L_i + x)", 2],
     ["P2", "Ideal pulley and cable", "One continuous cable over weightless, frictionless pulleys has the same tension T everywhere",
      "W2 Workshop questions sheet: Key points 2", 2],
     ["FR1", "Kinetic friction", "F_f = μk N",

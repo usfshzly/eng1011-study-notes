@@ -1,12 +1,12 @@
-# ENG1011 Study Notes
+# Physics Study Guide
 
-Unofficial student notes for ENG1011 Engineering Methods, organised by week.
+Unofficial student notes for Engineering Methods, organised by week.
 Each week has the optional workshop and practice questions reworded, with redrawn diagrams,
 step-by-step solutions revealed one at a time, and final answers checked against the unit's sheets.
 
 Unofficial student notes. Not affiliated with or endorsed by Monash University.
 
-Live site: https://strngebby.github.io/eng1011-study-notes/
+Live site: https://usfshzly.github.io/physics-study-guide/
 
 ## Run it locally
 
@@ -16,7 +16,7 @@ The page is one self-contained HTML file built by plain Python (no packages to i
 python3 src/build.py
 ```
 
-That writes `eng1011-study.html`. Open it in a browser, or serve the folder:
+That writes `physics-study-guide.html`. Open it in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8765

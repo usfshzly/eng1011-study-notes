@@ -111,7 +111,7 @@ for name, rho, E, sy, price in mats4:
 
 
 def check():
-    # Workshop (answers from the ENG1011 Week 5 Workshop slides)
+    # Workshop (answers from the Week 5 Workshop slides)
     same(q1[0], 31.8, rel=2e-3, what="WQ1"); assert q1[0] == max(q1)
     same(q2_s, 962, rel=1e-3, what="WQ2")
     same(q3_L, 254.8, rel=2e-4, what="WQ3"); assert round(q3_L, -1) == 250

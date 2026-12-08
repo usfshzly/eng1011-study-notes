@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>ENG1011 Study Notes</title>
+<title>Physics Study Guide</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#eef1ec;--card:#fbfcfa;--ink:#26302a;--dim:#5e6b62;--line:#d3dbd3;--accent:#4f7a62;--on:#fff;--soft:#dfeae2;--load:#a0602c;--bad:#b0413e;color-scheme:light}
@@ -93,7 +93,7 @@ figure.wide{max-width:560px}figure svg+svg{margin-top:6px}.cite{font-size:.78rem
 </head>
 <body>
 <header class="top">
- <a class="brand" href="#home"><b>ENG1011 Study Notes</b><span>Unofficial student notes</span></a>
+ <a class="brand" href="#home"><b>Physics Study Guide</b><span>Unofficial student notes</span></a>
  <div class="search" role="search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
   <input id="q" type="search" placeholder="Search" aria-label="Search questions and formulas" autocomplete="off"><kbd>⌘ K</kbd><div id="results" hidden></div></div>
  <div class="tools"><button class="menu" id="menu" aria-expanded="false" aria-controls="side">Menu</button>
@@ -119,7 +119,7 @@ function home(){
  const cards=D.W.map(w=>{const c=weekQs(w[0]).length;return `<a class="wcard" href="#w${w[0]}"><i aria-hidden="true">→</i><b>Week ${w[0]}: ${esc(w[1])}</b><span>${esc(w[4]||'')}</span><em>${c?c+' worked questions':'Not written yet'}</em></a>`}).join('')+
  `<a class="wcard" href="#formulas"><i aria-hidden="true">→</i><b>Formula references</b><span>Every formula used in the steps, with its ID and where it comes from.</span><em>${D.F.length} formulas</em></a>`;
  const H=D.H||{};
- return page_('ENG1011 Study Notes',`<p class="lead">Unofficial student notes for ENG1011 Engineering Methods, organised by week. Each week opens with an introduction and explanation of the topic, then the workshop and practice questions reworded with redrawn diagrams, step-by-step solutions you reveal one at a time, and the final answer checked against the unit's sheets.</p>${H.about?`<h2 class="sec">Introduction</h2><section class="card"><h3>How the unit fits together</h3>${md(H.about)}</section><section class="card"><h3>How to use these notes</h3><ol>${H.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section><h2 class="sec">Weeks</h2>`:''}<div class="grid">${cards}</div><div class="note"><b>Unofficial student notes.</b> Not affiliated with or endorsed by Monash University. Built from the optional workshop and practice questions only; quizzes, tests and project work are not included.</div>`);
+ return page_('Physics Study Guide',`<p class="lead">Unofficial student notes for Engineering Methods, organised by week. Each week opens with an introduction and explanation of the topic, then the workshop and practice questions reworded with redrawn diagrams, step-by-step solutions you reveal one at a time, and the final answer checked against the unit's sheets.</p>${H.about?`<h2 class="sec">Introduction</h2><section class="card"><h3>How the unit fits together</h3>${md(H.about)}</section><section class="card"><h3>How to use these notes</h3><ol>${H.use.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section><h2 class="sec">Weeks</h2>`:''}<div class="grid">${cards}</div><div class="note"><b>Unofficial student notes.</b> Not affiliated with or endorsed by Monash University. Built from the optional workshop and practice questions only; quizzes, tests and project work are not included.</div>`);
 }
 // Workshop and practice questions are grouped by the prefix of their source tag.
 const GROUPS=[['Workshop','Workshop questions'],['Practice','Practice questions']];
@@ -153,14 +153,14 @@ function route(){
  else if(/^w\d+-(intro|questions)$/.test(h)){target=h;h=h.split('-')[0]}
  else if(/^f-/.test(h)&&FM[h.slice(2)]){target=h;h='formulas'}
  if(!/^(home|w([1-9]|1[01])|formulas)$/.test(h))h='home';
- if(h!==page){page=h;$('#main').innerHTML=view(h);document.title=(h==='home'?'':(h==='formulas'?'Formula references':`Week ${h.slice(1)}`)+' · ')+'ENG1011 Study Notes'}
+ if(h!==page){page=h;$('#main').innerHTML=view(h);document.title=(h==='home'?'':(h==='formulas'?'Formula references':`Week ${h.slice(1)}`)+' · ')+'Physics Study Guide'}
  side();document.body.classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
  if(target){const el=document.getElementById(target);if(el){const g=el.closest('details');if(g)g.open=true;el.scrollIntoView({block:'start'});if(target.startsWith('f-')){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}}
  else scrollTo(0,0);
 }
 new ResizeObserver(()=>document.documentElement.style.setProperty('--hh',$('.top').offsetHeight+'px')).observe($('.top'));
 function show(p){location.hash=p;route()}
-function theme(t){const r=document.documentElement;t==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=t;$('#theme').value=t;try{localStorage.setItem('eng1011-theme',t)}catch(_){}}
+function theme(t){const r=document.documentElement;t==='auto'?r.removeAttribute('data-theme'):r.dataset.theme=t;$('#theme').value=t;try{localStorage.setItem('physics-guide-theme',t)}catch(_){}}
 function more(i,all){const q=D.Q[i],c=$('#q'+i),box=c.querySelector('.steps'),b=c.querySelector('[data-step]');do{const n=box.children.length;if(n<q.steps.length)box.insertAdjacentHTML('beforeend',step(q.steps[n],n))}while(all&&box.children.length<q.steps.length);const n=box.children.length;b.disabled=n===q.steps.length;c.querySelector('[data-all]').hidden=b.disabled;b.textContent=b.disabled?'All steps shown':`Show step ${n+1} of ${q.steps.length}`}
 // Answer checking for practice questions. num() reads what was typed: 3 439.2, 3,439.2, -10, −10, 2.4e3, 36.9×10^6.
 // Exact forms work too: 3√2, 3sqrt2, 490/3, 100π, 100pi, (√3/2)*4.
@@ -196,7 +196,7 @@ Q.addEventListener('keydown',e=>{const as=[...$('#results').querySelectorAll('a'
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('#results').hidden=true;else if(e.target.closest('#results a')){$('#results').hidden=true;Q.value=''}});
 document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();Q.focus();Q.select()}});
 $('#theme').addEventListener('change',e=>theme(e.target.value));
-let saved='auto';try{saved=localStorage.getItem('eng1011-theme')||'auto'}catch(_){}
+let saved='auto';try{saved=localStorage.getItem('physics-guide-theme')||'auto'}catch(_){}
 theme(saved);addEventListener('hashchange',route);route();
 </script>
 </body>
